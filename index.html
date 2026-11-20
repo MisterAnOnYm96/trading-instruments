@@ -1071,6 +1071,7 @@
     { id:'moscow',     uz:"Moskva (Rossiya)",           ru:"Москва (Россия)",           en:"Moscow (Russia)",         tz:'Europe/Moscow', lo:9.833333, lc:18.833333, openUTC:0, closeUTC:0,   color:'#5f87d1' },
     { id:'wellington', uz:"Velington (Yangi Zelandiya)",ru:"Веллингтон (Новая Зеландия)",en:"Wellington (New Zealand)",tz:'Pacific/Auckland', lo:10, lc:16.75, openUTC:0, closeUTC:0,    color:'#c97f9e' },
   ];
+  const getMarket = id => MARKETS.find(m => m.id === id);
 
   // ---- Market hours are kept in each market's own local time, so daylight saving and weekends are handled ----
   const _tzFmt = {};
@@ -1132,7 +1133,7 @@
       instrument:"Instrument", groupForex:"Valyuta juftliklari", groupMetal:"Metallar",
       direction:"Yo'nalish", deposit:"Depozit ($)", lots:"Lot hajmi",
       openPrice:"Ochilish narxi", closePrice:"Yopilish narxi",
-      pnl:"Foyda / Zarar", movement:"Harakat", contract:"Kontrakt hajmi",
+      pnl:"Foyda / Zarar", movement:"Harakat",
       tabCalculator:"Kalkulyator", tabSettings:"Sozlamalar",
       tabForexTimes:"Bozorlar vaqti",
       timezoneLabel:"Vaqt mintaqasi", languageLabel:"Til", sessionOpen:"OCHIQ", sessionClosed:"YOPIQ",
@@ -1147,7 +1148,7 @@
       instrument:"Инструмент", groupForex:"Валютные пары", groupMetal:"Металлы",
       direction:"Направление", deposit:"Депозит ($)", lots:"Объём лота",
       openPrice:"Цена открытия", closePrice:"Цена закрытия",
-      pnl:"Прибыль / Убыток", movement:"Движение", contract:"Размер контракта",
+      pnl:"Прибыль / Убыток", movement:"Движение",
       tabCalculator:"Калькулятор", tabSettings:"Настройки",
       tabForexTimes:"Время рынков",
       timezoneLabel:"Часовой пояс", languageLabel:"Язык", sessionOpen:"ОТКРЫТО", sessionClosed:"ЗАКРЫТО",
@@ -1162,7 +1163,7 @@
       instrument:"Instrument", groupForex:"Currency pairs", groupMetal:"Metals",
       direction:"Direction", deposit:"Deposit ($)", lots:"Lot size",
       openPrice:"Open price", closePrice:"Close price",
-      pnl:"Profit / Loss", movement:"Movement", contract:"Contract size",
+      pnl:"Profit / Loss", movement:"Movement",
       tabCalculator:"Calculator", tabSettings:"Settings",
       tabForexTimes:"Market times",
       timezoneLabel:"Time zone", languageLabel:"Language", sessionOpen:"OPEN", sessionClosed:"CLOSED",
@@ -1188,6 +1189,21 @@
   };
 
   const $ = id => document.getElementById(id);
+
+  // all persistent storage goes through here; every call is failure-safe (missing key, corrupt JSON, no storage)
+  const store = {
+    set(key, value){
+      try{ window.storage.set(key, typeof value === 'string' ? value : JSON.stringify(value), false); }catch(err){}
+    },
+    async get(key){
+      try{ const r = await window.storage.get(key, false); return (r && r.value) ? r.value : null; }catch(err){ return null; }
+    },
+    async getJSON(key){
+      const raw = await store.get(key);
+      if(raw === null) return null;
+      try{ return JSON.parse(raw); }catch(err){ return null; }
+    },
+  };
   const instrumentSelect = $('instrument');
   const directionButtons = document.querySelectorAll('#direction button');
 
@@ -1507,7 +1523,7 @@
     const placement = {};
     const overflow = [];
     visible.forEach(id => {
-      const m = MARKETS.find(x => x.id === id);
+      const m = getMarket(id);
       if(!m) return;
       const s = ((m.openUTC + offset) % 24 + 24) % 24;
       const d = (((m.closeUTC - m.openUTC) % 24) + 24) % 24 || 24;
@@ -1530,14 +1546,13 @@
       hiddenMarkets: state.hiddenMarkets,
       alarms: state.alarms,
     };
-    try{ window.storage.set(FX_SETTINGS_KEY, JSON.stringify(data), false); }catch(err){}
+    store.set(FX_SETTINGS_KEY, data);
   }
 
   async function loadFxSettings(){
     try{
-      const result = await window.storage.get(FX_SETTINGS_KEY, false);
-      if(!result || !result.value) return;
-      const saved = JSON.parse(result.value);
+      const saved = await store.getJSON(FX_SETTINGS_KEY);
+      if(!saved) return;
       const validIds = MARKETS.map(m => m.id);
       if(Array.isArray(saved.marketOrder)){
         const filtered = saved.marketOrder.filter(id => validIds.includes(id));
@@ -1612,7 +1627,7 @@
     const { placement } = computeTrackPlacement(offset);
     state.marketOrder.forEach(id => {
       if(!(id in placement)) return;
-      const m = MARKETS.find(x => x.id === id);
+      const m = getMarket(id);
       if(!m) return;
       const r = maxR - placement[id] * gap;
       const localOpen = ((m.openUTC + offset) % 24 + 24) % 24;
@@ -1662,7 +1677,7 @@
     let shouldVibrate = false;
 
     visible.forEach(id => {
-      const m = MARKETS.find(x => x.id === id);
+      const m = getMarket(id);
       if(!m) return;
       const open = marketState(m).open;
       if(state.vibrationsReady && state.prevOpenMap[id] !== undefined && state.prevOpenMap[id] !== open){
@@ -1697,7 +1712,7 @@
     const nowUTC = now.getUTCHours() + now.getUTCMinutes()/60 + now.getUTCSeconds()/3600;
     const visible = state.marketOrder.filter(id => !state.hiddenMarkets.includes(id));
     const items = visible.map(id => {
-      const m = MARKETS.find(x => x.id === id);
+      const m = getMarket(id);
       if(!m) return '';
       const tr = nextTransition(m, nowUTC);
       const hh = Math.floor(tr.seconds/3600), mm = Math.floor((tr.seconds%3600)/60);
@@ -1723,7 +1738,7 @@
     const { overflow } = computeTrackPlacement(offset);
 
     state.marketOrder.forEach(id => {
-      const m = MARKETS.find(x => x.id === id);
+      const m = getMarket(id);
       if(!m) return;
       const hidden = state.hiddenMarkets.includes(id);
       const overflowed = !hidden && overflow.includes(id);
@@ -1865,13 +1880,12 @@
 
   const NEWS_SETTINGS_KEY = 'news-instruction-settings-v2';
   function saveNewsSettings(){
-    try{ window.storage.set(NEWS_SETTINGS_KEY, JSON.stringify({ order: state.newsOrders, on: state.newsOn, cfg: state.newsCfg }), false); }catch(err){}
+    store.set(NEWS_SETTINGS_KEY, { order: state.newsOrders, on: state.newsOn, cfg: state.newsCfg });
   }
   async function loadNewsSettings(){
     try{
-      const r = await window.storage.get(NEWS_SETTINGS_KEY, false);
-      if(!r || !r.value) return;
-      const s = JSON.parse(r.value);
+      const s = await store.getJSON(NEWS_SETTINGS_KEY);
+      if(!s) return;
       const valid = NEWS_ITEMS.map(i => i.k);
       if(s.order && typeof s.order === 'object' && !Array.isArray(s.order)){
         Object.keys(s.order).forEach(code => {
@@ -2103,13 +2117,12 @@
     });
   }
   function saveCustomInstruments(){
-    try{ window.storage.set(CUSTOM_INSTR_KEY, JSON.stringify({ custom: state.customInstruments, removed: state.removedInstruments }), false); }catch(err){}
+    store.set(CUSTOM_INSTR_KEY, { custom: state.customInstruments, removed: state.removedInstruments });
   }
   async function loadCustomInstruments(){
     try{
-      const r = await window.storage.get(CUSTOM_INSTR_KEY, false);
-      if(!r || !r.value) return;
-      const data = JSON.parse(r.value);
+      const data = await store.getJSON(CUSTOM_INSTR_KEY);
+      if(!data) return;
       const arr = Array.isArray(data) ? data : (data && data.custom);
       if(Array.isArray(arr)){
         state.customInstruments = arr
@@ -2306,13 +2319,12 @@
     state.customNews.forEach(cn => NEWS_ITEMS.push(Object.assign({ custom: true }, cn)));
   }
   function saveNewsContent(){
-    try{ window.storage.set(NEWS_CONTENT_KEY, JSON.stringify({ custom: state.customNews, names: state.newsNames }), false); }catch(err){}
+    store.set(NEWS_CONTENT_KEY, { custom: state.customNews, names: state.newsNames });
   }
   async function loadNewsContent(){
     try{
-      const r = await window.storage.get(NEWS_CONTENT_KEY, false);
-      if(r && r.value){
-        const d = JSON.parse(r.value);
+      const d = await store.getJSON(NEWS_CONTENT_KEY);
+      if(d){
         const ok = o => o && typeof o === 'object' && ['uz', 'ru', 'en'].every(l => typeof o[l] === 'string');
         if(Array.isArray(d.custom)){
           state.customNews = d.custom.filter(x => x && typeof x.k === 'string' && ok(x)).map(x => ({ k: x.k, uz: x.uz, ru: x.ru, en: x.en }));
@@ -2443,7 +2455,7 @@
   function alarmActive(id){ const a = state.alarms[id]; return !!(a && (a.open || a.close)); }
   function setSwitch(el, on){ el.setAttribute('aria-checked', on ? 'true' : 'false'); }
   function openAlarmSheet(id){
-    const m = MARKETS.find(x => x.id === id);
+    const m = getMarket(id);
     if(!m) return;
     const t = I18N[state.lang];
     const a = state.alarms[id] || {};
@@ -2455,12 +2467,10 @@
     $('alarm-save').textContent = t.instSave;
     setSwitch($('alarm-sw-open'), alarmDraft.open);
     setSwitch($('alarm-sw-close'), alarmDraft.close);
-    $('alarm-backdrop').classList.add('open');
-    $('alarm-sheet').classList.add('open');
+    openSheet('alarm');
   }
   function closeAlarmSheet(){
-    $('alarm-backdrop').classList.remove('open');
-    $('alarm-sheet').classList.remove('open');
+    closeSheet('alarm');
     alarmMarketId = null;
     alarmDraft = null;
   }
@@ -2523,25 +2533,21 @@
   const TT_TIME_RE = /^(\d{2}):(\d{2})\s*-\s*(\d{2}):(\d{2})$/;
 
   function ttSave(){
-    try{
-      window.storage.set(TT_KEY_INSTR, JSON.stringify(TT.instruments), false);
-      window.storage.set(TT_KEY_FILTERS, JSON.stringify(TT.filters), false);
-    }catch(err){}
+    store.set(TT_KEY_INSTR, TT.instruments);
+    store.set(TT_KEY_FILTERS, TT.filters);
   }
   async function ttLoad(){
     try{
-      const a = await window.storage.get(TT_KEY_INSTR, false);
-      if(a && a.value){
-        const arr = JSON.parse(a.value);
+      const arr = await store.getJSON(TT_KEY_INSTR);
+      if(arr){
         if(Array.isArray(arr)){
           const ok = arr.filter(x => x && typeof x.pair === 'string' && /^[A-Za-z0-9._-]{1,20}$/.test(x.pair) && ['Forex', 'Metall', 'Indeks'].includes(x.type) && Array.isArray(x.times))
             .map(x => ({ type: x.type, pair: x.pair, times: x.times.filter(s => typeof s === 'string' && TT_TIME_RE.test(s)), isVisible: x.isVisible !== false }));
           if(ok.length) TT.instruments = ok;
         }
       }
-      const b = await window.storage.get(TT_KEY_FILTERS, false);
-      if(b && b.value){
-        const f = JSON.parse(b.value);
+      const f = await store.getJSON(TT_KEY_FILTERS);
+      if(f){
         if(Array.isArray(f)) TT.filters = f.filter(x => ['Forex', 'Metall', 'Indeks'].includes(x));
       }
     }catch(err){ /* nothing saved yet */ }
@@ -2730,8 +2736,8 @@
   }
 
   // filter sheet (instrument groups)
-  function ttOpenSheet(id){ $(id + '-backdrop').classList.add('open'); $(id + '-sheet').classList.add('open'); }
-  function ttCloseSheet(id){ $(id + '-backdrop').classList.remove('open'); $(id + '-sheet').classList.remove('open'); }
+  function openSheet(id){ $(id + '-backdrop').classList.add('open'); $(id + '-sheet').classList.add('open'); }
+  function closeSheet(id){ $(id + '-backdrop').classList.remove('open'); $(id + '-sheet').classList.remove('open'); }
   function ttRenderChips(){
     const types = [...new Set(TT.instruments.map(i => i.type))];
     $('tt-chips').innerHTML = types.map(tp =>
@@ -2748,15 +2754,15 @@
     TT.tempFilters = TT.filters.slice();
     ttRenderChips();
     $('tt-filter-save').textContent = I18N[state.lang].instSave;
-    ttOpenSheet('tt-filter');
+    openSheet('tt-filter');
   });
-  $('tt-filter-backdrop').addEventListener('click', () => ttCloseSheet('tt-filter'));
+  $('tt-filter-backdrop').addEventListener('click', () => closeSheet('tt-filter'));
   $('tt-filter-save').addEventListener('click', () => {
     TT.filters = TT.tempFilters.slice();
     if(!TT.filters.length && TT.sorting) ttSetSorting(false);
     ttSave();
     ttRenderList();
-    ttCloseSheet('tt-filter');
+    closeSheet('tt-filter');
   });
 
   // time-window editor (three dots)
@@ -2793,9 +2799,9 @@
     ttRenderRows();
     $('tt-add-btn').textContent = t.ttAdd;
     $('tt-menu-save').textContent = t.instSave;
-    ttOpenSheet('tt-menu');
+    openSheet('tt-menu');
   });
-  $('tt-menu-backdrop').addEventListener('click', () => ttCloseSheet('tt-menu'));
+  $('tt-menu-backdrop').addEventListener('click', () => closeSheet('tt-menu'));
   $('tt-rows').addEventListener('click', (e) => {
     const row = e.target.closest('.tt-row');
     if(!row) return;
@@ -2867,7 +2873,7 @@
     TT.filters = TT.filters.filter(tp => types.includes(tp));
     ttSave();
     ttRenderList();
-    ttCloseSheet('tt-menu');
+    closeSheet('tt-menu');
   });
 
   window.addEventListener('resize', ttUpdateNow);
@@ -2980,28 +2986,24 @@
   }
 
   function ecoSaveFilters(){
-    try{ window.storage.set(ECO_KEYS.filters, JSON.stringify({ impacts: [...ECO.impacts], currencies: [...ECO.currencies] }), false); }catch(err){}
+    store.set(ECO_KEYS.filters, { impacts: [...ECO.impacts], currencies: [...ECO.currencies] });
   }
   function ecoSaveEvents(){
-    try{
-      window.storage.set(ECO_KEYS.events, JSON.stringify(ECO.events), false);
-      window.storage.set(ECO_KEYS.last, String(ECO.last), false);
-    }catch(err){}
+    store.set(ECO_KEYS.events, ECO.events);
+    store.set(ECO_KEYS.last, String(ECO.last));
   }
   async function ecoLoadStored(){
     let hasCache = false;
     try{
-      const f = await window.storage.get(ECO_KEYS.filters, false);
-      if(f && f.value){
-        const p = JSON.parse(f.value);
+      const p = await store.getJSON(ECO_KEYS.filters);
+      if(p){
         if(Array.isArray(p.impacts)) ECO.impacts = new Set(p.impacts.filter(x => ['high', 'medium', 'low'].includes(x)));
         if(Array.isArray(p.currencies)) ECO.currencies = new Set(p.currencies.filter(x => ECO_CURRENCIES.some(c2 => c2.code === x)));
       }
-      const l = await window.storage.get(ECO_KEYS.last, false);
-      if(l && l.value && Number.isFinite(Number(l.value))) ECO.last = Number(l.value);
-      const ev = await window.storage.get(ECO_KEYS.events, false);
-      if(ev && ev.value){
-        const arr = JSON.parse(ev.value);
+      const l = await store.get(ECO_KEYS.last);
+      if(l && Number.isFinite(Number(l))) ECO.last = Number(l);
+      const arr = await store.getJSON(ECO_KEYS.events);
+      if(arr){
         if(Array.isArray(arr)){ ECO.events = arr.filter(x => x && typeof x.title === 'string' && Number.isFinite(x.time)); hasCache = ECO.events.length > 0; }
       }
     }catch(err){ /* nothing stored yet */ }
@@ -3152,10 +3154,9 @@
   $('eco-refresh').addEventListener('click', () => ecoUpdate(true));
   $('eco-filter-btn').addEventListener('click', () => {
     ecoRenderFilterSheet();
-    $('eco-filter-backdrop').classList.add('open');
-    $('eco-filter-sheet').classList.add('open');
+    openSheet('eco-filter');
   });
-  const ecoCloseSheet = () => { $('eco-filter-backdrop').classList.remove('open'); $('eco-filter-sheet').classList.remove('open'); };
+  const ecoCloseSheet = () => closeSheet('eco-filter');
   $('eco-filter-backdrop').addEventListener('click', ecoCloseSheet);
   $('eco-filter-close').addEventListener('click', ecoCloseSheet);
   $('eco-imps').addEventListener('click', (e) => {
