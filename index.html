@@ -246,14 +246,15 @@
     font-family:'Manrope', sans-serif;
     font-size: 10px;
     font-weight: 600;
-    padding: 5px 4px 3px;
+    padding: 10px 4px;
+    position: relative;
     border-radius: 12px;
     transition: color .15s ease;
   }
-  .tab-item svg{ width:21px; height:21px; }
+  .tab-item svg{ width:24px; height:24px; }
   .tab-item.active{ color: var(--gold); }
   .tab-item:not(.active):active{ color: var(--text-muted); }
-  .tab-item span{ text-align:center; line-height:1.15; }
+  .tab-item span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
   /* ---- News instruction ---- */
   .news-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; position:relative; }
@@ -646,6 +647,9 @@
   .sheet-grip{ width:38px; height:4px; border-radius:2px; background:#3a3c42; margin:0 auto 12px; }
   .sheet-title{ font-family:'Manrope',sans-serif; font-weight:800; font-size:16px; margin:0 2px 20px; }
   .sheet .ios-row{ min-height:62px; font-size:15px; }
+  .alarm-pair{ gap:14px; }
+  .alarm-half{ flex:1; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .alarm-half + .alarm-half{ border-left:.5px solid rgba(255,255,255,.12); padding-left:14px; }
   .sheet-save{
     width:100%; margin-top:24px; padding:14px; border-radius:14px; cursor:pointer;
     background:var(--buy-soft); border:1px solid var(--buy-dim); color:var(--buy);
@@ -676,6 +680,8 @@
 <div class="wrap">
 
   <div class="ticket screen active" id="screen-calculator">
+
+    <div class="tt-top"><div class="tt-title" id="lbl-calc-title">Profit kalkulyator</div></div>
 
     <div class="field">
       <span class="label" id="lbl-instrument">Instrument</span>
@@ -907,6 +913,7 @@
   </div>
 
   <div class="ticket screen" id="screen-forextimes">
+    <div class="tt-top"><div class="tt-title" id="lbl-fx-title">Bozor vaqtlari</div></div>
     <div class="fx-ticker-row">
       <div class="fx-ticker-wrap">
         <div class="fx-ticker-track" id="fx-ticker-track"></div>
@@ -960,8 +967,10 @@
   <div class="sheet-grip"></div>
   <div class="sheet-title" id="alarm-title">—</div>
   <div class="ios-group">
-    <div class="ios-row"><span id="alarm-lbl-open">Bozor ochilishi</span><button class="ios-switch" id="alarm-sw-open" type="button" role="switch" aria-checked="false"></button></div>
-    <div class="ios-row"><span id="alarm-lbl-close">Bozor yopilishi</span><button class="ios-switch" id="alarm-sw-close" type="button" role="switch" aria-checked="false"></button></div>
+    <div class="ios-row alarm-pair">
+      <div class="alarm-half"><span id="alarm-lbl-open">Ochilish</span><button class="ios-switch" id="alarm-sw-open" type="button" role="switch" aria-checked="false"></button></div>
+      <div class="alarm-half"><span id="alarm-lbl-close">Yopilish</span><button class="ios-switch" id="alarm-sw-close" type="button" role="switch" aria-checked="false"></button></div>
+    </div>
   </div>
   <button class="sheet-save" id="alarm-save" type="button">Saqlash</button>
 </div>
@@ -1139,9 +1148,9 @@
       timezoneLabel:"Vaqt mintaqasi", languageLabel:"Til", sessionOpen:"OCHIQ", sessionClosed:"YOPIQ",
       fxWorkHours:"Ish vaqti",
       tickerOpensIn:"ochilguncha", tickerClosesIn:"yopilguncha", overlapBadge:"kesishadi",
-      hourAbbr:"s", minuteAbbr:"d", dayAbbr:"k", tabTradeTimes:"Savdo vaqti", ttTitle:"Eng yaxshi savdo vaqtlari", ttLiquidity:"Likvidlik shkalasi", ttEmptyFilter:"Filtrda hech narsa tanlanmagan", ttEmptyGroup:"Tanlangan guruhda instrumentlar yo'q", ttAdd:"+ Qo'shish", ttConfirm:"O'chirish?", ttTypeForex:"Forex", ttTypeMetal:"Metall", ttTypeIndex:"Indeks", pointsUnit:"punkt", marketsSelectLabel:"Bozorlarni tanlash",
+      hourAbbr:"s", minuteAbbr:"d", dayAbbr:"k", tabTradeTimes:"Savdo vaqti", ttTitle:"Eng yaxshi savdo vaqtlari", calcTitle:"Profit kalkulyator", fxTitle:"Bozor vaqtlari", ttLiquidity:"Likvidlik shkalasi", ttEmptyFilter:"Filtrda hech narsa tanlanmagan", ttEmptyGroup:"Tanlangan guruhda instrumentlar yo'q", ttAdd:"+ Qo'shish", ttConfirm:"O'chirish?", ttTypeForex:"Forex", ttTypeMetal:"Metall", ttTypeIndex:"Indeks", pointsUnit:"punkt", marketsSelectLabel:"Bozorlarni tanlash",
       tabNews:"Yangilik ko'rsatmasi", newsTitle:"Yangilik ko'rsatmasi", newsHead:"Yangilik",
-      newsSort:"Tartiblash", newsSelect:"Belgilash", newsConfig:"Sozlash", setInstruments:"Instrumentlar", instAdd:"Yangi qo'shish", instName:"Instrument nomi", instCategory:"Kategoriya", instSave:"Saqlash", instCancel:"Bekor qilish", instErrName:"Nom 3–12 ta harf yoki raqamdan iborat bo'lsin", instErrDup:"Bu instrument allaqachon mavjud", setNews:"Yangiliklar", newsFormAdd:"Yangi yangilik", newsFormEdit:"Nomlarni tahrirlash", newsNameErr:"Kamida bitta nom kiriting", instDelete:"O'chirish", alarmOpen:"Bozor ochilishi", alarmClose:"Bozor yopilishi", alarmOpened:"bozor ochildi", alarmClosed:"bozor yopildi", newsEmpty:"Yangiliklar qo'shilmagan. Uch nuqta → Sozlash orqali tanlang.", newsSelectAll:"Hammasini belgilash", newsClear:"Tozalash",
+      newsSort:"Tartiblash", newsSelect:"Belgilash", newsConfig:"Sozlash", setInstruments:"Instrumentlar", instAdd:"Yangi qo'shish", instName:"Instrument nomi", instCategory:"Kategoriya", instSave:"Saqlash", instCancel:"Bekor qilish", instErrName:"Nom 3–12 ta harf yoki raqamdan iborat bo'lsin", instErrDup:"Bu instrument allaqachon mavjud", setNews:"Yangiliklar", newsFormAdd:"Yangi yangilik", newsFormEdit:"Nomlarni tahrirlash", newsNameErr:"Kamida bitta nom kiriting", instDelete:"O'chirish", alarmOpen:"Ochilish", alarmClose:"Yopilish", alarmOpened:"bozor ochildi", alarmClosed:"bozor yopildi", newsEmpty:"Yangiliklar qo'shilmagan. Uch nuqta → Sozlash orqali tanlang.", newsSelectAll:"Hammasini belgilash", newsClear:"Tozalash",
       newsNote:"Bu bog'lanishlar umumiy qoida: real bozorda har doim ishlamaydi. Moliyaviy maslahat emas.",
     },
     ru: {
@@ -1154,9 +1163,9 @@
       timezoneLabel:"Часовой пояс", languageLabel:"Язык", sessionOpen:"ОТКРЫТО", sessionClosed:"ЗАКРЫТО",
       fxWorkHours:"Часы работы",
       tickerOpensIn:"до открытия", tickerClosesIn:"до закрытия", overlapBadge:"пересекается",
-      hourAbbr:"ч", minuteAbbr:"м", dayAbbr:"д", tabTradeTimes:"Время торговли", ttTitle:"Лучшее время для торговли", ttLiquidity:"Шкала ликвидности", ttEmptyFilter:"В фильтре ничего не выбрано", ttEmptyGroup:"В выбранной группе нет инструментов", ttAdd:"+ Добавить", ttConfirm:"Удалить?", ttTypeForex:"Forex", ttTypeMetal:"Металлы", ttTypeIndex:"Индексы", pointsUnit:"пункт", marketsSelectLabel:"Выбор рынков",
+      hourAbbr:"ч", minuteAbbr:"м", dayAbbr:"д", tabTradeTimes:"Время торговли", ttTitle:"Лучшее время для торговли", calcTitle:"Профит-калькулятор", fxTitle:"Время рынков", ttLiquidity:"Шкала ликвидности", ttEmptyFilter:"В фильтре ничего не выбрано", ttEmptyGroup:"В выбранной группе нет инструментов", ttAdd:"+ Добавить", ttConfirm:"Удалить?", ttTypeForex:"Forex", ttTypeMetal:"Металлы", ttTypeIndex:"Индексы", pointsUnit:"пункт", marketsSelectLabel:"Выбор рынков",
       tabNews:"Новостная инструкция", newsTitle:"Новостная инструкция", newsHead:"Новость",
-      newsSort:"Сортировка", newsSelect:"Выбор", newsConfig:"Настройка", setInstruments:"Инструменты", instAdd:"Добавить новый", instName:"Название инструмента", instCategory:"Категория", instSave:"Сохранить", instCancel:"Отмена", instErrName:"Название — от 3 до 12 букв или цифр", instErrDup:"Такой инструмент уже существует", setNews:"Новости", newsFormAdd:"Новая новость", newsFormEdit:"Редактирование названий", newsNameErr:"Введите хотя бы одно название", instDelete:"Удалить", alarmOpen:"Открытие рынка", alarmClose:"Закрытие рынка", alarmOpened:"рынок открылся", alarmClosed:"рынок закрылся", newsEmpty:"Новости не добавлены. Выберите через три точки → Настройка.", newsSelectAll:"Выбрать все", newsClear:"Очистить",
+      newsSort:"Сортировка", newsSelect:"Выбор", newsConfig:"Настройка", setInstruments:"Инструменты", instAdd:"Добавить новый", instName:"Название инструмента", instCategory:"Категория", instSave:"Сохранить", instCancel:"Отмена", instErrName:"Название — от 3 до 12 букв или цифр", instErrDup:"Такой инструмент уже существует", setNews:"Новости", newsFormAdd:"Новая новость", newsFormEdit:"Редактирование названий", newsNameErr:"Введите хотя бы одно название", instDelete:"Удалить", alarmOpen:"Открытие", alarmClose:"Закрытие", alarmOpened:"рынок открылся", alarmClosed:"рынок закрылся", newsEmpty:"Новости не добавлены. Выберите через три точки → Настройка.", newsSelectAll:"Выбрать все", newsClear:"Очистить",
       newsNote:"Эти связи — общее правило: на реальном рынке они работают не всегда. Не является финансовой рекомендацией.",
     },
     en: {
@@ -1169,9 +1178,9 @@
       timezoneLabel:"Time zone", languageLabel:"Language", sessionOpen:"OPEN", sessionClosed:"CLOSED",
       fxWorkHours:"Trading hours",
       tickerOpensIn:"until open", tickerClosesIn:"until close", overlapBadge:"overlaps",
-      hourAbbr:"h", minuteAbbr:"m", dayAbbr:"d", tabTradeTimes:"Trading time", ttTitle:"Best trading times", ttLiquidity:"Liquidity scale", ttEmptyFilter:"Nothing selected in the filter", ttEmptyGroup:"No instruments in the selected group", ttAdd:"+ Add", ttConfirm:"Delete?", ttTypeForex:"Forex", ttTypeMetal:"Metals", ttTypeIndex:"Indices", pointsUnit:"point", marketsSelectLabel:"Select markets",
+      hourAbbr:"h", minuteAbbr:"m", dayAbbr:"d", tabTradeTimes:"Trading time", ttTitle:"Best trading times", calcTitle:"Profit Calculator", fxTitle:"Market times", ttLiquidity:"Liquidity scale", ttEmptyFilter:"Nothing selected in the filter", ttEmptyGroup:"No instruments in the selected group", ttAdd:"+ Add", ttConfirm:"Delete?", ttTypeForex:"Forex", ttTypeMetal:"Metals", ttTypeIndex:"Indices", pointsUnit:"point", marketsSelectLabel:"Select markets",
       tabNews:"News instruction", newsTitle:"News instruction", newsHead:"News",
-      newsSort:"Sort", newsSelect:"Select", newsConfig:"Configure", setInstruments:"Instruments", instAdd:"Add new", instName:"Instrument name", instCategory:"Category", instSave:"Save", instCancel:"Cancel", instErrName:"Name must be 3–12 letters or digits", instErrDup:"This instrument already exists", setNews:"News", newsFormAdd:"New news item", newsFormEdit:"Edit names", newsNameErr:"Enter at least one name", instDelete:"Delete", alarmOpen:"Market opens", alarmClose:"Market closes", alarmOpened:"market opened", alarmClosed:"market closed", newsEmpty:"No news added yet. Choose them via the three dots → Configure.", newsSelectAll:"Select all", newsClear:"Clear",
+      newsSort:"Sort", newsSelect:"Select", newsConfig:"Configure", setInstruments:"Instruments", instAdd:"Add new", instName:"Instrument name", instCategory:"Category", instSave:"Save", instCancel:"Cancel", instErrName:"Name must be 3–12 letters or digits", instErrDup:"This instrument already exists", setNews:"News", newsFormAdd:"New news item", newsFormEdit:"Edit names", newsNameErr:"Enter at least one name", instDelete:"Delete", alarmOpen:"Open", alarmClose:"Close", alarmOpened:"market opened", alarmClosed:"market closed", newsEmpty:"No news added yet. Choose them via the three dots → Configure.", newsSelectAll:"Select all", newsClear:"Clear",
       newsNote:"These relationships are a general rule: they don't always hold in the real market. Not financial advice.",
     },
   };
@@ -1426,6 +1435,8 @@
     $('lbl-tab-tradetimes').textContent = t.tabTradeTimes;
     ecoApplyLang();
     $('lbl-tt-title').textContent = t.ttTitle;
+    $('lbl-calc-title').textContent = t.calcTitle;
+    $('lbl-fx-title').textContent = t.fxTitle;
     $('lbl-tt-liq').textContent = t.ttLiquidity;
     ttRenderAll();
     $('lbl-markets-select').textContent = t.marketsSelectLabel;
