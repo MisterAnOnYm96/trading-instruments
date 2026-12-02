@@ -13,14 +13,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Trading Instruments">
 
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" id="meta-theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
+    color-scheme: dark;
     --bg: #17181a;
+    --bg-glow: #202124;
     --bg-grid: #1c1d20;
     --panel: #202124;
+    --panel-end: #171c24;
     --panel-2: #26272b;
     --border: #34363b;
     --border-soft: #2b2c30;
@@ -34,16 +37,90 @@
     --gold: #c9a24b;
     --gold-dim: #8a6f34;
     --radius: 20px;
-      --card: #1a1b1e;
-    --buy-soft: rgba(63,166,111,.16);
-    --gold-soft: rgba(201,162,75,.16);
+    --card: #1a1b1e;
+    --raised: #202127;
+    --inset: #141518;
+    --ticker-bg: #15161a;
+    --clock-num: #e8e6e1;
+    --sheet: #1c1d21;
+    --grip: #3a3c42;
+    --switch-off: #3a3b40;
+    --ctrl-border: #5a5d64;
+    --dot-off: #6b7280;
+    --seg-low: #3a3d44;
+    --overlap-a: #4fc487;
+    --overlap-b: #2c7550;
+    --ink-rgb: 255,255,255;
+    --buy-rgb: 63,166,111;
+    --gold-rgb: 201,162,75;
+    --sell-rgb: 193,85,63;
+    --buy-soft: rgba(var(--buy-rgb),.16);
+    --gold-soft: rgba(var(--gold-rgb),.16);
     --sell-text: #e8806c;
+    --shadow-ticket: 0 20px 50px -20px rgba(0,0,0,.6);
+    --clock-face: #121317;
+    --clock-ring: #2a3038;
+    --clock-spoke: #262b32;
+    --clock-tick: #39404a;
+    --clock-tick-minor: #333941;
+    --clock-minute: #6b7280;
+    --clock-center: #15161a;
+    --arc-closed: #5d6169;
+    --hand: #f3f1ec;
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-glow: #ffffff;
+    --bg-grid: #f7f7f9;
+    --panel: #ffffff;
+    --panel-end: #fbfbfd;
+    --panel-2: #f0f0f4;
+    --border: #d6d8de;
+    --border-soft: #e6e7eb;
+    --text: #1c1c1e;
+    --text-muted: #6b6f76;
+    --text-faint: #858992;
+    --buy: #1f8f55;
+    --buy-dim: #8fd0ad;
+    --sell: #c0392b;
+    --sell-dim: #e3a59d;
+    --gold: #9a6f0f;
+    --gold-dim: #d9bb6c;
+    --card: #f5f5f8;
+    --raised: #ffffff;
+    --inset: #ececf1;
+    --ticker-bg: #f0f0f4;
+    --clock-num: #1c1c1e;
+    --sheet: #ffffff;
+    --grip: #d0d2d8;
+    --switch-off: #d4d6dc;
+    --ctrl-border: #b4b8c0;
+    --dot-off: #b3b6bd;
+    --seg-low: #cdd0d7;
+    --overlap-a: #5fd196;
+    --overlap-b: #1f8f55;
+    --ink-rgb: 0,0,0;
+    --buy-rgb: 31,143,85;
+    --gold-rgb: 154,111,15;
+    --sell-rgb: 192,57,43;
+    --sell-text: #c0392b;
+    --shadow-ticket: 0 10px 30px -14px rgba(0,0,0,.18);
+    --clock-face: #f3f3f7;
+    --clock-ring: #d3d5dc;
+    --clock-spoke: #e1e3e8;
+    --clock-tick: #b9bdc6;
+    --clock-tick-minor: #cfd2d9;
+    --clock-minute: #8a8f98;
+    --clock-center: #ffffff;
+    --arc-closed: #aeb2bb;
+    --hand: #1c1c1e;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
   html,body{margin:0; padding:0;}
   body{
     background:
-      radial-gradient(circle at 50% -10%, #202124 0%, var(--bg) 55%);
+      radial-gradient(circle at 50% -10%, var(--bg-glow) 0%, var(--bg) 55%);
     color: var(--text);
     font-family: 'Manrope', sans-serif;
     min-height:100vh;
@@ -57,11 +134,11 @@
   .screen.active{ display:block; }
 
   .ticket{
-    background: linear-gradient(180deg, var(--panel) 0%, #171c24 100%);
+    background: linear-gradient(180deg, var(--panel) 0%, var(--panel-end) 100%);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 14px 14px 12px;
-    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+    box-shadow: var(--shadow-ticket);
   }
 
   .field{ margin-bottom: 8px; }
@@ -102,12 +179,12 @@
     box-shadow: inset 0 0 0 1px var(--border);
   }
   .segmented.direction button[data-val="buy"].active{
-    background: rgba(63,166,111,0.16);
+    background: rgba(var(--buy-rgb),0.16);
     color: var(--buy);
     box-shadow: inset 0 0 0 1px var(--buy-dim);
   }
   .segmented.direction button[data-val="sell"].active{
-    background: rgba(193,85,63,0.16);
+    background: rgba(var(--sell-rgb),0.16);
     color: var(--sell);
     box-shadow: inset 0 0 0 1px var(--sell-dim);
   }
@@ -206,9 +283,9 @@
     white-space:nowrap;
     margin-top: 1px;
   }
-  .badge.pos{ background: rgba(63,166,111,0.14); color: var(--buy); }
-  .badge.neg{ background: rgba(193,85,63,0.14); color: var(--sell); }
-  .badge.zero{ background: rgba(255,255,255,0.06); color: var(--text-muted); }
+  .badge.pos{ background: rgba(var(--buy-rgb),0.14); color: var(--buy); }
+  .badge.neg{ background: rgba(var(--sell-rgb),0.14); color: var(--sell); }
+  .badge.zero{ background: rgba(var(--ink-rgb),0.06); color: var(--text-muted); }
 
   .stat-grid{
     display:flex; gap: 5px;
@@ -283,7 +360,7 @@
     flex:1; font-family:'Manrope',sans-serif; font-weight:600; font-size:12.5px; padding:9px 6px;
     border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text-muted); cursor:pointer;
   }
-  .news-bar button:active{ background:rgba(221,226,230,.1); color:var(--text); }
+  .news-bar button:active{ background:rgba(var(--ink-rgb),.1); color:var(--text); }
   .news-head{ display:flex; gap:10px; margin-bottom:6px; }
   .news-head span{ font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); }
   .news-head .l{ flex:1; padding-left:8px; }
@@ -301,11 +378,11 @@
   #screen-news.sort .news-handle{ display:flex; }
   .news-chk{ width:26px; height:40px; background:transparent; border:0; padding:0; cursor:pointer; }
   .news-chk i{
-    width:20px; height:20px; border-radius:6px; border:1.5px solid #5a5d64; display:grid; place-items:center;
+    width:20px; height:20px; border-radius:6px; border:1.5px solid var(--ctrl-border); display:grid; place-items:center;
     color:transparent; transition: background .15s ease, border-color .15s ease;
   }
   .news-chk i svg{ width:12px; height:12px; }
-  .news-chk[aria-pressed="true"] i{ background:rgba(221,226,230,.14); border-color:var(--text-muted); color:var(--text); }
+  .news-chk[aria-pressed="true"] i{ background:rgba(var(--ink-rgb),.14); border-color:var(--text-muted); color:var(--text); }
   #screen-news.sel .news-chk{ display:flex; }
   .news-idx{
     flex:1; min-width:0; height:40px; background:var(--buy-soft); color:var(--buy);
@@ -313,15 +390,15 @@
     cursor:pointer; border:0; border-radius:12px; padding:6px 12px; display:flex; align-items:center; justify-content:flex-start;
     transition: background .15s ease, color .15s ease;
   }
-  .news-idx.down{ background:rgba(193,85,63,.16); color:var(--sell); box-shadow:inset 0 0 0 1px var(--sell-dim); }
+  .news-idx.down{ background:rgba(var(--sell-rgb),.16); color:var(--sell); box-shadow:inset 0 0 0 1px var(--sell-dim); }
   .news-nm{ font-weight:600; font-size:13px; line-height:1.15; text-align:left; display:block; width:100%; max-height:2.3em; overflow:hidden; }
   .news-gold{
     flex:none; width:48px; height:40px; border-radius:12px; display:grid; place-items:center;
     background:var(--buy-soft); color:var(--buy); box-shadow:inset 0 0 0 1px var(--buy-dim);
     transition: background .15s ease, color .15s ease;
   }
-  .news-gold.down{ background:rgba(193,85,63,.16); color:var(--sell); box-shadow:inset 0 0 0 1px var(--sell-dim); }
-  .news-gold.dim{ background:rgba(255,255,255,.05); color:var(--text-faint); box-shadow:inset 0 0 0 1px var(--border); opacity:.55; }
+  .news-gold.down{ background:rgba(var(--sell-rgb),.16); color:var(--sell); box-shadow:inset 0 0 0 1px var(--sell-dim); }
+  .news-gold.dim{ background:rgba(var(--ink-rgb),.05); color:var(--text-faint); box-shadow:inset 0 0 0 1px var(--border); opacity:.55; }
   .news-gold.cfg{ cursor:pointer; }
   #screen-news.cfg .news-box{ display:flex; opacity:1; }
   #screen-news.cfg .news-idx{ pointer-events:none; }
@@ -366,7 +443,7 @@
   }
   .ios-group > .ios-swipe:not(:first-child) > .ios-row::before,
   .ios-group > .ios-row:not(:first-child)::before{
-    content:''; position:absolute; top:0; left:16px; right:0; height:.5px; background:rgba(255,255,255,.1);
+    content:''; position:absolute; top:0; left:16px; right:0; height:.5px; background:rgba(var(--ink-rgb),.1);
   }
   .ios-swipe > .ios-row{
     font-family:'JetBrains Mono',monospace; touch-action:pan-y; user-select:none; -webkit-user-select:none;
@@ -415,14 +492,14 @@
   .eco-tabs button.active{ background:var(--gold-soft); border-color:var(--gold-dim); color:var(--gold); }
   .eco-section{ display:flex; align-items:center; margin:8px 0 6px; }
   .eco-badge{ display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:700; letter-spacing:.5px; white-space:nowrap; flex:none; border:1px solid transparent; }
-  .eco-badge.date{ background:rgba(201,162,75,.14); color:var(--gold); border-color:var(--gold-dim); }
-  .eco-badge.now{ background:rgba(193,85,63,.15); color:var(--sell-text); border-color:var(--sell-dim); }
+  .eco-badge.date{ background:rgba(var(--gold-rgb),.14); color:var(--gold); border-color:var(--gold-dim); }
+  .eco-badge.now{ background:rgba(var(--sell-rgb),.15); color:var(--sell-text); border-color:var(--sell-dim); }
   .eco-line{ flex:1; height:1px; margin-left:10px; background:var(--border); }
   .eco-row{ display:flex; align-items:flex-start; gap:8px; margin-bottom:12px; }
   .eco-row.past{ opacity:.45; filter:grayscale(30%); }
   .eco-time{ width:20%; flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:3px; padding-top:10px; }
   .eco-time-val{ font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:700; color:var(--text-muted); }
-  .eco-count{ font-size:9px; font-weight:700; color:var(--gold); background:rgba(201,162,75,.12); padding:2px 5px; border-radius:4px; white-space:nowrap; }
+  .eco-count{ font-size:9px; font-weight:700; color:var(--gold); background:rgba(var(--gold-rgb),.12); padding:2px 5px; border-radius:4px; white-space:nowrap; }
   .eco-card{ flex:1; min-width:0; background:var(--card); border:1px solid var(--border-soft); border-left:3px solid var(--border); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; }
   .eco-card.high{ border-left-color:var(--sell); } .eco-card.medium{ border-left-color:var(--gold); } .eco-card.low{ border-left-color:var(--buy); }
   .eco-head{ display:flex; align-items:center; gap:6px; }
@@ -441,7 +518,7 @@
   .eco-imps{ display:flex; gap:6px; margin-bottom:14px; }
   .eco-imp{ flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:10px 4px; border-radius:10px; border:1px solid var(--border); background:var(--panel-2); color:var(--text-muted); font-family:'Manrope',sans-serif; font-weight:700; font-size:12px; cursor:pointer; }
   .eco-imp i{ width:7px; height:7px; border-radius:50%; background:currentColor; opacity:.6; }
-  .eco-imp.high.on{ background:rgba(193,85,63,.16); border-color:var(--sell-dim); color:var(--sell-text); }
+  .eco-imp.high.on{ background:rgba(var(--sell-rgb),.16); border-color:var(--sell-dim); color:var(--sell-text); }
   .eco-imp.medium.on{ background:var(--gold-soft); border-color:var(--gold-dim); color:var(--gold); }
   .eco-imp.low.on{ background:var(--buy-soft); border-color:var(--buy-dim); color:var(--buy); }
   .eco-imp.on i{ opacity:1; }
@@ -479,15 +556,15 @@
     flex:1 1 0; min-width:0; border-radius:3px 3px 0 0; cursor:pointer;
     transition: flex .35s cubic-bezier(.4,0,.2,1), opacity .35s, filter .2s;
   }
-  .tt-seg.liq-low{ height:15px; background:#3a3d44; }
-  .tt-seg.liq-medium{ height:25px; background:#c9a24b; }
-  .tt-seg.liq-high{ height:35px; background:#3fa66f; }
-  .tt-seg.liq-overlap{ height:45px; background:linear-gradient(180deg,#4fc487,#2c7550); }
+  .tt-seg.liq-low{ height:15px; background:var(--seg-low); }
+  .tt-seg.liq-medium{ height:25px; background:var(--gold); }
+  .tt-seg.liq-high{ height:35px; background:var(--buy); }
+  .tt-seg.liq-overlap{ height:45px; background:linear-gradient(180deg,var(--overlap-a),var(--overlap-b)); }
   .tt-seg.active{ flex:3 1 0; position:relative; z-index:2; box-shadow:0 2px 8px rgba(0,0,0,.4); }
   .tt-ruler.has-active .tt-seg:not(.active){ flex:.6 1 0; opacity:.4; }
   .tt-now-wrap{ position:relative; height:6px; }
   .tt-now{
-    position:absolute; top:0; height:4px; background:var(--gold); border-radius:4px; box-shadow:0 0 6px rgba(201,162,75,.6);
+    position:absolute; top:0; height:4px; background:var(--gold); border-radius:4px; box-shadow:0 0 6px rgba(var(--gold-rgb),.6);
     transition: left .35s cubic-bezier(.4,0,.2,1), width .35s cubic-bezier(.4,0,.2,1);
   }
   .tt-item{
@@ -499,14 +576,14 @@
   .tt-handle{ display:none; width:24px; height:30px; margin-left:-4px; color:var(--text-faint); cursor:grab; touch-action:none; align-items:center; justify-content:center; flex:none; }
   .tt-handle svg{ width:12px; height:18px; }
   #tt-list.sorting .tt-handle{ display:flex; }
-  .tt-dot{ width:10px; height:10px; border-radius:50%; background:#6b7280; margin-right:9px; flex:none; }
+  .tt-dot{ width:10px; height:10px; border-radius:50%; background:var(--dot-off); margin-right:9px; flex:none; }
   .tt-dot.on{ background:var(--buy); animation: tt-pulse 2s infinite; }
   @keyframes tt-pulse{
-    0%{ box-shadow:0 0 0 0 rgba(63,166,111,.7); } 70%{ box-shadow:0 0 0 6px rgba(63,166,111,0); } 100%{ box-shadow:0 0 0 0 rgba(63,166,111,0); }
+    0%{ box-shadow:0 0 0 0 rgba(var(--buy-rgb),.7); } 70%{ box-shadow:0 0 0 6px rgba(var(--buy-rgb),0); } 100%{ box-shadow:0 0 0 0 rgba(var(--buy-rgb),0); }
   }
   .tt-pair{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:15px; }
   .tt-times{
-    font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; background:#141518; border:1px solid var(--border);
+    font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; background:var(--inset); border:1px solid var(--border);
     border-radius:10px; padding:5px 9px; display:flex; flex-direction:column; gap:2px; text-align:right; flex:none;
   }
   .tt-empty{ text-align:center; color:var(--text-muted); font-size:13px; padding:26px 8px; line-height:1.5; }
@@ -520,11 +597,11 @@
   .tt-rows{ min-height:0; display:flex; flex-direction:column; gap:8px; margin-bottom:12px; overflow-y:auto; flex:1; padding-top:2px; }
   .tt-row{ display:flex; align-items:center; gap:6px; }
   .tt-check{
-    width:22px; height:22px; flex:none; padding:0; border-radius:6px; border:1.5px solid #5a5d64; background:transparent;
+    width:22px; height:22px; flex:none; padding:0; border-radius:6px; border:1.5px solid var(--ctrl-border); background:transparent;
     display:grid; place-items:center; color:transparent; cursor:pointer;
   }
   .tt-check svg{ width:12px; height:12px; }
-  .tt-check.on{ background:rgba(201,162,75,.2); border-color:var(--gold); color:var(--gold); }
+  .tt-check.on{ background:rgba(var(--gold-rgb),.2); border-color:var(--gold); color:var(--gold); }
   .tt-sel{ width:96px; flex:none; padding:7px 22px 7px 9px; font-size:13px; border-radius:12px; background-position:right 8px center; }
   .tt-timebox{
     flex:1; min-width:0; display:flex; align-items:center; justify-content:center; background:var(--card); border:1px solid var(--border);
@@ -536,7 +613,7 @@
     display:grid; place-items:center; cursor:pointer;
   }
   .tt-del svg{ width:16px; height:16px; }
-  .tt-del.confirm{ width:auto; padding:0 7px; background:rgba(193,85,63,.2); font-family:'Manrope',sans-serif; font-weight:700; font-size:11px; }
+  .tt-del.confirm{ width:auto; padding:0 7px; background:rgba(var(--sell-rgb),.2); font-family:'Manrope',sans-serif; font-weight:700; font-size:11px; }
   .tt-addbtn{
     width:100%; padding:11px; border-radius:13px; border:1px solid var(--border); background:var(--panel-2); color:var(--text);
     font-family:'Manrope',sans-serif; font-weight:700; font-size:13px; cursor:pointer; margin-bottom:10px;
@@ -545,7 +622,7 @@
   /* ---- Savdo vaqtlari ---- */
   .fx-ticker-row{ margin-bottom:14px; }
   .fx-ticker-wrap{
-    flex:1; min-width:0; overflow:hidden; background:#15161a; border:1px solid var(--border-soft);
+    flex:1; min-width:0; overflow:hidden; background:var(--ticker-bg); border:1px solid var(--border-soft);
     border-radius:10px; padding:5px 0; white-space:nowrap;
   }
   .fx-ticker-track{ display:inline-flex; align-items:center; animation: fx-marquee 26s linear infinite; }
@@ -586,6 +663,14 @@
   .fx-markets-panel{ max-height:0; overflow:hidden; transition: max-height .25s ease; }
   .fx-markets-panel.open{ max-height:2000px; }
   .fx-markets-panel-inner{ padding-top:10px; }
+  .tt-actions.fx-actions{ gap:8px; align-items:center; }
+  .fx-seg{ display:flex; gap:2px; padding:3px; background:var(--card); border:1px solid var(--border-soft); border-radius:12px; }
+  .fx-seg button{
+    width:40px; height:28px; padding:0; border:0; border-radius:9px; background:transparent; color:var(--text-muted);
+    display:grid; place-items:center; cursor:pointer; transition: background .15s ease, color .15s ease;
+  }
+  .fx-seg button svg{ width:18px; height:18px; }
+  .fx-seg button.active{ background:var(--gold-soft); color:var(--gold); }
 
   .session-card{
     display:flex; align-items:center; gap:10px;
@@ -597,7 +682,7 @@
   .session-card:last-child{ margin-bottom:0; }
   .session-card.dim{ opacity:0.38; }
   .session-card.dragging{
-    position:relative; z-index:50; box-shadow:0 12px 26px -8px rgba(0,0,0,0.55); background:#202127;
+    position:relative; z-index:50; box-shadow:0 12px 26px -8px rgba(0,0,0,0.55); background:var(--raised);
   }
   .drag-handle{
     width:20px; height:20px; flex:none; color:var(--text-faint);
@@ -613,23 +698,23 @@
   .session-name{ font-family:'Manrope',sans-serif; font-weight:700; font-size:13px; }
   .overlap-badge{
     font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700;
-    color:var(--sell); background:rgba(193,85,63,0.14); border-radius:6px;
+    color:var(--sell); background:rgba(var(--sell-rgb),0.14); border-radius:6px;
     padding:2px 6px; vertical-align:middle; margin-left:2px;
   }
   .session-status{
     font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700;
     padding:3px 9px; border-radius:8px; white-space:nowrap; flex:none;
   }
-  .session-status.open{ color:var(--buy); background:rgba(63,166,111,0.14); }
-  .session-status.closed{ color:var(--text-faint); background:rgba(255,255,255,0.05); }
+  .session-status.open{ color:var(--buy); background:rgba(var(--buy-rgb),0.14); }
+  .session-status.closed{ color:var(--text-faint); background:rgba(var(--ink-rgb),0.05); }
   .session-time{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--text-muted); }
   .alarm-btn{
     flex:none; width:30px; height:30px; padding:0; border-radius:9px; cursor:pointer;
-    background:#202127; border:1px solid var(--border); color:var(--text-muted);
+    background:var(--raised); border:1px solid var(--border); color:var(--text-muted);
     display:grid; place-items:center; transition: background .15s ease, color .15s ease, border-color .15s ease;
   }
   .alarm-btn svg{ width:16px; height:16px; }
-  .alarm-btn.active{ color:var(--gold); border-color:var(--gold-dim); background:rgba(201,162,75,.14); }
+  .alarm-btn.active{ color:var(--gold); border-color:var(--gold-dim); background:rgba(var(--gold-rgb),.14); }
 
   /* bottom sheet for the market alarm (opens up to half of the screen) */
   .sheet-backdrop{
@@ -639,17 +724,17 @@
   .sheet-backdrop.open{ opacity:1; visibility:visible; }
   .sheet{
     position:fixed; left:0; right:0; bottom:0; margin:0 auto; max-width:420px; max-height:50vh; overflow-y:auto;
-    background:#1c1d21; border:1px solid var(--border); border-bottom:0; border-radius:22px 22px 0 0;
+    background:var(--sheet); border:1px solid var(--border); border-bottom:0; border-radius:22px 22px 0 0;
     padding:10px 16px calc(18px + env(safe-area-inset-bottom, 0px)); z-index:61;
     transform:translateY(100%); visibility:hidden; transition: transform .25s ease, visibility .25s;
   }
   .sheet.open{ transform:none; visibility:visible; }
-  .sheet-grip{ width:38px; height:4px; border-radius:2px; background:#3a3c42; margin:0 auto 12px; }
+  .sheet-grip{ width:38px; height:4px; border-radius:2px; background:var(--grip); margin:0 auto 12px; }
   .sheet-title{ font-family:'Manrope',sans-serif; font-weight:800; font-size:16px; margin:0 2px 20px; }
   .sheet .ios-row{ min-height:62px; font-size:15px; }
   .alarm-pair{ gap:14px; }
   .alarm-half{ flex:1; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .alarm-half + .alarm-half{ border-left:.5px solid rgba(255,255,255,.12); padding-left:14px; }
+  .alarm-half + .alarm-half{ border-left:.5px solid rgba(var(--ink-rgb),.12); padding-left:14px; }
   .sheet-save{
     width:100%; margin-top:24px; padding:14px; border-radius:14px; cursor:pointer;
     background:var(--buy-soft); border:1px solid var(--buy-dim); color:var(--buy);
@@ -657,7 +742,7 @@
   }
   .ios-switch{
     position:relative; flex:none; width:51px; height:31px; padding:0; border:0; border-radius:16px;
-    background:#3a3b40; cursor:pointer; transition: background .2s ease;
+    background:var(--switch-off); cursor:pointer; transition: background .2s ease;
   }
   .ios-switch::after{
     content:''; position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%;
@@ -667,7 +752,7 @@
   .ios-switch[aria-checked="true"]::after{ transform:translateX(20px); }
   .fx-toast{
     position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:80; max-width:90%;
-    background:#26272b; border:1px solid var(--border); color:var(--text); padding:10px 16px; border-radius:14px;
+    background:var(--panel-2); border:1px solid var(--border); color:var(--text); padding:10px 16px; border-radius:14px;
     font-family:'Manrope',sans-serif; font-weight:600; font-size:13px; box-shadow:0 10px 28px -10px rgba(0,0,0,.6);
   }
   @media (pointer: coarse){
@@ -765,6 +850,15 @@
     <div class="field">
       <span class="label" id="lbl-timezone">Vaqt mintaqasi</span>
       <select id="timezone"></select>
+    </div>
+
+    <div class="field">
+      <span class="label" id="lbl-theme">Mavzu</span>
+      <div class="segmented" id="theme-switch">
+        <button type="button" data-val="light" id="theme-light">Yorug'</button>
+        <button type="button" data-val="dark" id="theme-dark" class="active">Qorong'u</button>
+        <button type="button" data-val="system" id="theme-system">Tizim</button>
+      </div>
     </div>
 
     <div class="field">
@@ -913,27 +1007,29 @@
   </div>
 
   <div class="ticket screen" id="screen-forextimes">
-    <div class="tt-top"><div class="tt-title" id="lbl-fx-title">Bozor vaqtlari</div></div>
+    <div class="tt-top">
+      <div class="tt-title" id="lbl-fx-title">Bozor vaqtlari</div>
+      <div class="tt-actions fx-actions">
+        <button class="tt-iconbtn" id="fx-sort-btn" type="button" aria-label="Sort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg></button>
+        <div class="fx-seg" id="fx-view-switch">
+          <button type="button" class="active" id="fx-view-dial" data-view="dial" aria-label="Clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button>
+          <button type="button" id="fx-view-list" data-view="list" aria-label="Markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h6M8 12.5h8M8 16h5"/></svg></button>
+        </div>
+      </div>
+    </div>
     <div class="fx-ticker-row">
       <div class="fx-ticker-wrap">
         <div class="fx-ticker-track" id="fx-ticker-track"></div>
       </div>
     </div>
-    <div class="fx-clock-wrap">
-      <svg id="fx-analog-clock" viewBox="0 0 200 200"></svg>
-    </div>
-    <div class="fx-gmt-row" id="fx-gmt-row">--:--:-- GMT +0</div>
-    <div class="fx-markets-head">
-      <button class="fx-markets-toggle" id="fx-markets-toggle">
-        <span id="lbl-markets-select">Bozorlarni tanlash</span>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5l5 5 5-5"/></svg>
-      </button>
-      <button class="fx-sort-btn" id="fx-sort-btn" type="button" aria-label="Sort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg></button>
-    </div>
-    <div class="fx-markets-panel" id="fx-markets-panel">
-      <div class="fx-markets-panel-inner">
-        <div id="sessions-list"></div>
+    <div id="fx-dial-view">
+      <div class="fx-clock-wrap">
+        <svg id="fx-analog-clock" viewBox="0 0 200 200"></svg>
       </div>
+      <div class="fx-gmt-row" id="fx-gmt-row">--:--:-- GMT +0</div>
+    </div>
+    <div id="fx-list-view" hidden>
+      <div id="sessions-list"></div>
     </div>
   </div>
 
@@ -1148,7 +1244,7 @@
       timezoneLabel:"Vaqt mintaqasi", languageLabel:"Til", sessionOpen:"OCHIQ", sessionClosed:"YOPIQ",
       fxWorkHours:"Ish vaqti",
       tickerOpensIn:"ochilguncha", tickerClosesIn:"yopilguncha", overlapBadge:"kesishadi",
-      hourAbbr:"s", minuteAbbr:"d", dayAbbr:"k", tabTradeTimes:"Savdo vaqti", ttTitle:"Eng yaxshi savdo vaqtlari", calcTitle:"Profit kalkulyator", fxTitle:"Bozor vaqtlari", ttLiquidity:"Likvidlik shkalasi", ttEmptyFilter:"Filtrda hech narsa tanlanmagan", ttEmptyGroup:"Tanlangan guruhda instrumentlar yo'q", ttAdd:"+ Qo'shish", ttConfirm:"O'chirish?", ttTypeForex:"Forex", ttTypeMetal:"Metall", ttTypeIndex:"Indeks", pointsUnit:"punkt", marketsSelectLabel:"Bozorlarni tanlash",
+      hourAbbr:"s", minuteAbbr:"d", dayAbbr:"k", tabTradeTimes:"Savdo vaqti", ttTitle:"Eng yaxshi savdo vaqtlari", themeLabel:"Mavzu", themeLight:"Yorug'", themeDark:"Qorong'u", themeSystem:"Tizim", calcTitle:"Profit kalkulyator", fxTitle:"Bozor vaqtlari", ttLiquidity:"Likvidlik shkalasi", ttEmptyFilter:"Filtrda hech narsa tanlanmagan", ttEmptyGroup:"Tanlangan guruhda instrumentlar yo'q", ttAdd:"+ Qo'shish", ttConfirm:"O'chirish?", ttTypeForex:"Forex", ttTypeMetal:"Metall", ttTypeIndex:"Indeks", pointsUnit:"punkt", marketsSelectLabel:"Bozorlarni tanlash",
       tabNews:"Yangilik ko'rsatmasi", newsTitle:"Yangilik ko'rsatmasi", newsHead:"Yangilik",
       newsSort:"Tartiblash", newsSelect:"Belgilash", newsConfig:"Sozlash", setInstruments:"Instrumentlar", instAdd:"Yangi qo'shish", instName:"Instrument nomi", instCategory:"Kategoriya", instSave:"Saqlash", instCancel:"Bekor qilish", instErrName:"Nom 3–12 ta harf yoki raqamdan iborat bo'lsin", instErrDup:"Bu instrument allaqachon mavjud", setNews:"Yangiliklar", newsFormAdd:"Yangi yangilik", newsFormEdit:"Nomlarni tahrirlash", newsNameErr:"Kamida bitta nom kiriting", instDelete:"O'chirish", alarmOpen:"Ochilish", alarmClose:"Yopilish", alarmOpened:"bozor ochildi", alarmClosed:"bozor yopildi", newsEmpty:"Yangiliklar qo'shilmagan. Uch nuqta → Sozlash orqali tanlang.", newsSelectAll:"Hammasini belgilash", newsClear:"Tozalash",
       newsNote:"Bu bog'lanishlar umumiy qoida: real bozorda har doim ishlamaydi. Moliyaviy maslahat emas.",
@@ -1163,7 +1259,7 @@
       timezoneLabel:"Часовой пояс", languageLabel:"Язык", sessionOpen:"ОТКРЫТО", sessionClosed:"ЗАКРЫТО",
       fxWorkHours:"Часы работы",
       tickerOpensIn:"до открытия", tickerClosesIn:"до закрытия", overlapBadge:"пересекается",
-      hourAbbr:"ч", minuteAbbr:"м", dayAbbr:"д", tabTradeTimes:"Время торговли", ttTitle:"Лучшее время для торговли", calcTitle:"Профит-калькулятор", fxTitle:"Время рынков", ttLiquidity:"Шкала ликвидности", ttEmptyFilter:"В фильтре ничего не выбрано", ttEmptyGroup:"В выбранной группе нет инструментов", ttAdd:"+ Добавить", ttConfirm:"Удалить?", ttTypeForex:"Forex", ttTypeMetal:"Металлы", ttTypeIndex:"Индексы", pointsUnit:"пункт", marketsSelectLabel:"Выбор рынков",
+      hourAbbr:"ч", minuteAbbr:"м", dayAbbr:"д", tabTradeTimes:"Время торговли", ttTitle:"Лучшее время для торговли", themeLabel:"Тема", themeLight:"Светлая", themeDark:"Тёмная", themeSystem:"Системная", calcTitle:"Профит-калькулятор", fxTitle:"Время рынков", ttLiquidity:"Шкала ликвидности", ttEmptyFilter:"В фильтре ничего не выбрано", ttEmptyGroup:"В выбранной группе нет инструментов", ttAdd:"+ Добавить", ttConfirm:"Удалить?", ttTypeForex:"Forex", ttTypeMetal:"Металлы", ttTypeIndex:"Индексы", pointsUnit:"пункт", marketsSelectLabel:"Выбор рынков",
       tabNews:"Новостная инструкция", newsTitle:"Новостная инструкция", newsHead:"Новость",
       newsSort:"Сортировка", newsSelect:"Выбор", newsConfig:"Настройка", setInstruments:"Инструменты", instAdd:"Добавить новый", instName:"Название инструмента", instCategory:"Категория", instSave:"Сохранить", instCancel:"Отмена", instErrName:"Название — от 3 до 12 букв или цифр", instErrDup:"Такой инструмент уже существует", setNews:"Новости", newsFormAdd:"Новая новость", newsFormEdit:"Редактирование названий", newsNameErr:"Введите хотя бы одно название", instDelete:"Удалить", alarmOpen:"Открытие", alarmClose:"Закрытие", alarmOpened:"рынок открылся", alarmClosed:"рынок закрылся", newsEmpty:"Новости не добавлены. Выберите через три точки → Настройка.", newsSelectAll:"Выбрать все", newsClear:"Очистить",
       newsNote:"Эти связи — общее правило: на реальном рынке они работают не всегда. Не является финансовой рекомендацией.",
@@ -1178,7 +1274,7 @@
       timezoneLabel:"Time zone", languageLabel:"Language", sessionOpen:"OPEN", sessionClosed:"CLOSED",
       fxWorkHours:"Trading hours",
       tickerOpensIn:"until open", tickerClosesIn:"until close", overlapBadge:"overlaps",
-      hourAbbr:"h", minuteAbbr:"m", dayAbbr:"d", tabTradeTimes:"Trading time", ttTitle:"Best trading times", calcTitle:"Profit Calculator", fxTitle:"Market times", ttLiquidity:"Liquidity scale", ttEmptyFilter:"Nothing selected in the filter", ttEmptyGroup:"No instruments in the selected group", ttAdd:"+ Add", ttConfirm:"Delete?", ttTypeForex:"Forex", ttTypeMetal:"Metals", ttTypeIndex:"Indices", pointsUnit:"point", marketsSelectLabel:"Select markets",
+      hourAbbr:"h", minuteAbbr:"m", dayAbbr:"d", tabTradeTimes:"Trading time", ttTitle:"Best trading times", themeLabel:"Theme", themeLight:"Light", themeDark:"Dark", themeSystem:"System", calcTitle:"Profit Calculator", fxTitle:"Market times", ttLiquidity:"Liquidity scale", ttEmptyFilter:"Nothing selected in the filter", ttEmptyGroup:"No instruments in the selected group", ttAdd:"+ Add", ttConfirm:"Delete?", ttTypeForex:"Forex", ttTypeMetal:"Metals", ttTypeIndex:"Indices", pointsUnit:"point", marketsSelectLabel:"Select markets",
       tabNews:"News instruction", newsTitle:"News instruction", newsHead:"News",
       newsSort:"Sort", newsSelect:"Select", newsConfig:"Configure", setInstruments:"Instruments", instAdd:"Add new", instName:"Instrument name", instCategory:"Category", instSave:"Save", instCancel:"Cancel", instErrName:"Name must be 3–12 letters or digits", instErrDup:"This instrument already exists", setNews:"News", newsFormAdd:"New news item", newsFormEdit:"Edit names", newsNameErr:"Enter at least one name", instDelete:"Delete", alarmOpen:"Open", alarmClose:"Close", alarmOpened:"market opened", alarmClosed:"market closed", newsEmpty:"No news added yet. Choose them via the three dots → Configure.", newsSelectAll:"Select all", newsClear:"Clear",
       newsNote:"These relationships are a general rule: they don't always hold in the real market. Not financial advice.",
@@ -1189,6 +1285,7 @@
     instrument:'XAUUSD', direction:'buy', lang:'uz', timezone:24,
     marketOrder: MARKETS.map(m => m.id),
     hiddenMarkets: [],
+    fxView: 'dial',
     fxSortMode: false,   // true while the markets list can be reordered
     alarms: {},          // { marketId: { open: bool, close: bool } }
     prevAlarmOpen: {},
@@ -1435,11 +1532,14 @@
     $('lbl-tab-tradetimes').textContent = t.tabTradeTimes;
     ecoApplyLang();
     $('lbl-tt-title').textContent = t.ttTitle;
+    $('lbl-theme').textContent = t.themeLabel;
+    $('theme-light').textContent = t.themeLight;
+    $('theme-dark').textContent = t.themeDark;
+    $('theme-system').textContent = t.themeSystem;
     $('lbl-calc-title').textContent = t.calcTitle;
     $('lbl-fx-title').textContent = t.fxTitle;
     $('lbl-tt-liq').textContent = t.ttLiquidity;
     ttRenderAll();
-    $('lbl-markets-select').textContent = t.marketsSelectLabel;
     $('lbl-tab-news').textContent = t.tabNews;
     $('lbl-news-title').textContent = t.newsTitle;
     $('lbl-news-head').textContent = t.newsHead;
@@ -1598,7 +1698,7 @@
     const gap = (maxR - minR) / (MAX_CLOCK_TRACKS - 1);
 
     let parts = [];
-    parts.push('<circle cx="100" cy="100" r="98" fill="#121317" stroke="#2a3038" stroke-width="1"/>');
+    parts.push('<circle cx="100" cy="100" r="98" fill="var(--clock-face)" stroke="var(--clock-ring)" stroke-width="1"/>');
 
     // radial spokes (center to rim) at the 0 and 30-minute mark of each hour
     for(let h = 0; h < 24; h++){
@@ -1606,7 +1706,7 @@
         const ang = h * 15 + mins / 60 * 15;
         const s1 = polarToCartesian(cx, cy, 22, ang);
         const s2 = polarToCartesian(cx, cy, 96, ang);
-        parts.push('<line x1="'+s1.x.toFixed(1)+'" y1="'+s1.y.toFixed(1)+'" x2="'+s2.x.toFixed(1)+'" y2="'+s2.y.toFixed(1)+'" stroke="#262b32" stroke-width="0.5"/>');
+        parts.push('<line x1="'+s1.x.toFixed(1)+'" y1="'+s1.y.toFixed(1)+'" x2="'+s2.x.toFixed(1)+'" y2="'+s2.y.toFixed(1)+'" stroke="var(--clock-spoke)" stroke-width="0.5"/>');
       });
     }
 
@@ -1615,23 +1715,23 @@
       const ang = h * 15;
       const p1 = polarToCartesian(cx, cy, 97, ang);
       const p2 = polarToCartesian(cx, cy, 92, ang);
-      parts.push('<line x1="'+p1.x.toFixed(1)+'" y1="'+p1.y.toFixed(1)+'" x2="'+p2.x.toFixed(1)+'" y2="'+p2.y.toFixed(1)+'" stroke="#39404a" stroke-width="1.1"/>');
+      parts.push('<line x1="'+p1.x.toFixed(1)+'" y1="'+p1.y.toFixed(1)+'" x2="'+p2.x.toFixed(1)+'" y2="'+p2.y.toFixed(1)+'" stroke="var(--clock-tick)" stroke-width="1.1"/>');
       // minor ticks at 15/30/45 past this hour, shorter than the major tick
       [15, 30, 45].forEach(mins => {
         const mAng = ang + mins / 60 * 15;
         const mp1 = polarToCartesian(cx, cy, 97, mAng);
         const mp2 = polarToCartesian(cx, cy, 94.5, mAng);
-        parts.push('<line x1="'+mp1.x.toFixed(1)+'" y1="'+mp1.y.toFixed(1)+'" x2="'+mp2.x.toFixed(1)+'" y2="'+mp2.y.toFixed(1)+'" stroke="#333941" stroke-width="0.8"/>');
+        parts.push('<line x1="'+mp1.x.toFixed(1)+'" y1="'+mp1.y.toFixed(1)+'" x2="'+mp2.x.toFixed(1)+'" y2="'+mp2.y.toFixed(1)+'" stroke="var(--clock-tick-minor)" stroke-width="0.8"/>');
       });
       const lp = polarToCartesian(cx, cy, 88, ang);
       const label = h === 0 ? 24 : h;
-      parts.push('<text x="'+lp.x.toFixed(1)+'" y="'+(lp.y+2.8).toFixed(1)+'" text-anchor="middle" font-size="7" font-weight="700" fill="#e8e6e1" font-family="Manrope, sans-serif">'+label+'</text>');
+      parts.push('<text x="'+lp.x.toFixed(1)+'" y="'+(lp.y+2.8).toFixed(1)+'" text-anchor="middle" font-size="7" font-weight="700" fill="var(--clock-num)" font-family="Manrope, sans-serif">'+label+'</text>');
     }
 
     // minute numbers in 5-minute steps, just inside the hour numbers (60 at the top, 15 on the right, 30 at the bottom)
     for(let n = 1; n <= 12; n++){
       const mp = polarToCartesian(cx, cy, 76, n * 30);
-      parts.push('<text x="'+mp.x.toFixed(1)+'" y="'+(mp.y+1.8).toFixed(1)+'" text-anchor="middle" font-size="5" font-weight="600" fill="#6b7280" font-family="JetBrains Mono, monospace">'+(n*5)+'</text>');
+      parts.push('<text x="'+mp.x.toFixed(1)+'" y="'+(mp.y+1.8).toFixed(1)+'" text-anchor="middle" font-size="5" font-weight="600" fill="var(--clock-minute)" font-family="JetBrains Mono, monospace">'+(n*5)+'</text>');
     }
 
     // session arcs with curved market labels — packed into at most 3 non-overlapping tracks
@@ -1648,7 +1748,7 @@
       const pathId = 'fx-arc-' + id;
       const path = describeArc(cx, cy, r, startAngle, endAngle);
       const arcOpen = marketState(m).open;
-      parts.push('<path id="'+pathId+'" d="'+path+'" fill="none" stroke="'+(arcOpen ? m.color : '#5d6169')+'" stroke-width="10.5" stroke-linecap="butt" opacity="'+(arcOpen ? '0.9' : '0.75')+'"/>');
+      parts.push('<path id="'+pathId+'" d="'+path+'" fill="none" stroke="'+(arcOpen ? m.color : 'var(--arc-closed)')+'" stroke-width="10.5" stroke-linecap="butt" opacity="'+(arcOpen ? '0.9' : '0.75')+'"/>');
       parts.push('<text font-size="6" font-weight="700" letter-spacing="1" fill="#14151a" dominant-baseline="central"><textPath href="#'+pathId+'" startOffset="50%" text-anchor="middle" dominant-baseline="central">'+shortName(m).toUpperCase()+'</textPath></text>');
     });
 
@@ -1659,13 +1759,13 @@
     const hourEnd = polarToCartesian(cx, cy, 50, hourAngle);
     const minuteEnd = polarToCartesian(cx, cy, 70, minuteAngle);
     const secondEnd = polarToCartesian(cx, cy, 83, secondAngle);
-    parts.push('<line x1="100" y1="100" x2="'+hourEnd.x.toFixed(1)+'" y2="'+hourEnd.y.toFixed(1)+'" stroke="#f3f1ec" stroke-width="4" stroke-linecap="round"/>');
-    parts.push('<line x1="100" y1="100" x2="'+minuteEnd.x.toFixed(1)+'" y2="'+minuteEnd.y.toFixed(1)+'" stroke="#f3f1ec" stroke-width="2.4" stroke-linecap="round"/>');
+    parts.push('<line x1="100" y1="100" x2="'+hourEnd.x.toFixed(1)+'" y2="'+hourEnd.y.toFixed(1)+'" stroke="var(--hand)" stroke-width="4" stroke-linecap="round"/>');
+    parts.push('<line x1="100" y1="100" x2="'+minuteEnd.x.toFixed(1)+'" y2="'+minuteEnd.y.toFixed(1)+'" stroke="var(--hand)" stroke-width="2.4" stroke-linecap="round"/>');
     parts.push('<line x1="100" y1="100" x2="'+secondEnd.x.toFixed(1)+'" y2="'+secondEnd.y.toFixed(1)+'" stroke="#d9473a" stroke-width="1.2" stroke-linecap="round"/>');
 
     // center badge: the same time the hands show (HH:MM:SS); on top, covers hand bases
     const pad2 = v => String(v).padStart(2, '0');
-    parts.push('<circle cx="100" cy="100" r="19" fill="#15161a" stroke="var(--gold-dim)" stroke-width="1"/>');
+    parts.push('<circle cx="100" cy="100" r="19" fill="var(--clock-center)" stroke="var(--gold-dim)" stroke-width="1"/>');
     parts.push('<text x="100" y="102.4" text-anchor="middle" font-size="6.2" font-weight="700" fill="#3fa66f" font-family="JetBrains Mono, monospace">'+pad2(hourLocal)+':'+pad2(minuteLocal)+':'+pad2(secondLocal)+'</text>');
 
     // GMT+0 time row under the dial
@@ -1852,10 +1952,6 @@
     });
   }
 
-  $('fx-markets-toggle').addEventListener('click', () => {
-    const open = $('fx-markets-panel').classList.toggle('open');
-    $('fx-markets-toggle').classList.toggle('open', open);
-  });
 
   // ---- News instruction ----
   const NEWS_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg>';
@@ -2438,16 +2534,27 @@
   // ---- Markets list: reordering only while the sort button is on (it turns into a check; the check saves) ----
   const SORT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg>';
   const CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  // Bozor vaqtlari: clock dial or the markets list (the list replaces the dial)
+  function setFxView(v){
+    state.fxView = v;
+    $('fx-dial-view').hidden = (v !== 'dial');
+    $('fx-list-view').hidden = (v !== 'list');
+    $('fx-view-dial').classList.toggle('active', v === 'dial');
+    $('fx-view-list').classList.toggle('active', v === 'list');
+    if(v === 'dial' && state.fxSortMode) setSortMode(false);
+  }
+  $('fx-view-switch').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-view]');
+    if(b) setFxView(b.dataset.view);
+  });
+
   function setSortMode(on){
     state.fxSortMode = on;
     $('sessions-list').classList.toggle('sorting', on);
     const b = $('fx-sort-btn');
     b.classList.toggle('active', on);
     b.innerHTML = on ? CHECK_ICON : SORT_ICON;
-    if(on){ // the list has to be visible to reorder it
-      $('fx-markets-panel').classList.add('open');
-      $('fx-markets-toggle').classList.add('open');
-    }
+    if(on) setFxView('list'); // the list has to be visible to reorder it
   }
   $('fx-sort-btn').addEventListener('click', () => {
     if(state.fxSortMode){ saveFxSettings(); setSortMode(false); }
@@ -3195,6 +3302,31 @@
     if(!hasCache || ecoDue(false)) ecoUpdate(false);
     else { ECO.state = 'ok'; ecoUpdateStatus(); ecoSchedule(); }
   })();
+
+  // ---- Theme: light / dark / follow the system (default: dark, the original look) ----
+  const THEME_KEY = 'theme';
+  const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  state.theme = 'dark';
+  function applyTheme(){
+    const dark = state.theme === 'dark' || (state.theme === 'system' && (!themeMedia || themeMedia.matches));
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    $('meta-theme-color').setAttribute('content', dark ? '#000000' : '#ffffff');
+    $('theme-switch').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.val === state.theme));
+  }
+  $('theme-switch').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-val]');
+    if(!b) return;
+    state.theme = b.dataset.val;
+    store.set(THEME_KEY, state.theme);
+    applyTheme();
+  });
+  if(themeMedia){
+    const onSystemChange = () => { if(state.theme === 'system') applyTheme(); };
+    if(themeMedia.addEventListener) themeMedia.addEventListener('change', onSystemChange);
+    else if(themeMedia.addListener) themeMedia.addListener(onSystemChange);
+  }
+  store.get(THEME_KEY).then(v => { if(['light', 'dark', 'system'].includes(v)){ state.theme = v; applyTheme(); } });
+  applyTheme();
 
   setInterval(() => { renderClock(); checkVibrations(); }, 1000);
   setInterval(() => { updateMarketHours(); renderSessions(); renderTicker(); }, 30000);
