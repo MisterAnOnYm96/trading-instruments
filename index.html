@@ -669,9 +669,9 @@
   .fx-seg button.active{ background:var(--gold-soft); color:var(--gold); }
 
   .session-card{
-    display:flex; align-items:center; gap:10px;
-    background:var(--card); border:1px solid var(--border-soft); border-radius:15px;
-    padding:16px 12px; margin-bottom:8px;
+    display:flex; align-items:center; gap:8px;
+    background:var(--card); border:1px solid var(--border-soft); border-radius:12px;
+    padding:5px 10px; margin-bottom:3px;
     transition: opacity .15s ease;
     cursor:pointer;
   }
@@ -686,30 +686,23 @@
   }
   #sessions-list.sorting .drag-handle{ display:flex; }
   .drag-handle svg{ width:16px; height:16px; }
+  .flag{ flex:none; font-size:22px; line-height:1; }
+  .s-name{ flex:0 0 96px; display:flex; flex-direction:column; gap:1px; min-width:0; }
+  .s-top{ display:flex; align-items:center; gap:6px; }
   .session-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; flex:none; }
-  .time-left{ display:inline-flex; align-items:center; gap:7px; }
-  .flag{ margin-right:6px; font-size:15px; line-height:1; }
-  .session-body{ flex:1; min-width:0; }
-  .session-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:6px; }
-  .session-name{ font-family:'Manrope',sans-serif; font-weight:700; font-size:13px; }
-  .overlap-badge{
-    font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700;
-    color:var(--sell); background:rgba(var(--sell-rgb),0.14); border-radius:6px;
-    padding:2px 6px; vertical-align:middle; margin-left:2px;
-  }
-  .session-status{
-    font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700;
-    padding:3px 9px; border-radius:8px; white-space:nowrap; flex:none;
-  }
-  .session-status.open{ color:var(--buy); background:rgba(var(--buy-rgb),0.14); }
-  .session-status.closed{ color:var(--text-faint); background:rgba(var(--ink-rgb),0.05); }
-  .session-time{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--text-muted); }
+  .session-name{ font-family:'Manrope',sans-serif; font-weight:700; font-size:13px; line-height:1.2; white-space:nowrap; }
+  .session-status{ font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; line-height:1.2; padding-left:14px; }
+  .session-status.open{ color:var(--buy); }
+  .session-status.closed{ color:var(--text-faint); }
+  .s-time{ flex:1; min-width:0; display:flex; justify-content:center; }
+  .s-time-in{ font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; color:var(--text-muted); padding:3px 8px; border-radius:8px; white-space:nowrap; }
+  .s-time-in.clash{ background:rgba(var(--sell-rgb),.3); color:var(--text); }
   .alarm-btn{
-    flex:none; width:30px; height:30px; padding:0; border-radius:9px; cursor:pointer;
+    flex:none; width:38px; height:38px; padding:0; border-radius:11px; cursor:pointer;
     background:var(--raised); border:1px solid var(--border); color:var(--text-muted);
     display:grid; place-items:center; transition: background .15s ease, color .15s ease, border-color .15s ease;
   }
-  .alarm-btn svg{ width:16px; height:16px; }
+  .alarm-btn svg{ width:22px; height:22px; }
   .alarm-btn.active{ color:var(--gold); border-color:var(--gold-dim); background:rgba(var(--gold-rgb),.14); }
 
   /* bottom sheet for the market alarm (opens up to half of the screen) */
@@ -1012,12 +1005,12 @@
         </div>
       </div>
     </div>
-    <div class="fx-ticker-row">
-      <div class="fx-ticker-wrap">
-        <div class="fx-ticker-track" id="fx-ticker-track"></div>
-      </div>
-    </div>
     <div id="fx-dial-view">
+      <div class="fx-ticker-row">
+        <div class="fx-ticker-wrap">
+          <div class="fx-ticker-track" id="fx-ticker-track"></div>
+        </div>
+      </div>
       <div class="fx-clock-wrap">
         <svg id="fx-analog-clock" viewBox="0 0 200 200"></svg>
       </div>
@@ -1237,8 +1230,7 @@
       tabCalculator:"Kalkulyator", tabSettings:"Sozlamalar",
       tabForexTimes:"Bozorlar vaqti",
       timezoneLabel:"Vaqt mintaqasi", languageLabel:"Til", sessionOpen:"OCHIQ", sessionClosed:"YOPIQ",
-      fxWorkHours:"Ish vaqti",
-      tickerOpensIn:"ochilguncha", tickerClosesIn:"yopilguncha", overlapBadge:"kesishadi",
+      tickerOpensIn:"ochilguncha", tickerClosesIn:"yopilguncha",
       hourAbbr:"s", minuteAbbr:"d", dayAbbr:"k", tabTradeTimes:"Savdo vaqti", ttTitle:"Eng yaxshi savdo vaqtlari", themeLabel:"Mavzu", themeLight:"Yorug'", themeDark:"Qorong'u", themeSystem:"Tizim", calcTitle:"Profit kalkulyator", fxTitle:"Bozor vaqtlari", ttLiquidity:"Likvidlik shkalasi", ttEmptyFilter:"Filtrda hech narsa tanlanmagan", ttEmptyGroup:"Tanlangan guruhda instrumentlar yo'q", ttAdd:"+ Qo'shish", ttConfirm:"O'chirish?", ttTypeForex:"Forex", ttTypeMetal:"Metall", ttTypeIndex:"Indeks", pointsUnit:"punkt", marketsSelectLabel:"Bozorlarni tanlash",
       tabNews:"Yangilik ko'rsatmasi", newsTitle:"Yangilik ko'rsatmasi", newsHead:"Yangilik",
       newsSort:"Tartiblash", newsSelect:"Belgilash", newsConfig:"Sozlash", setInstruments:"Instrumentlar", instAdd:"Yangi qo'shish", instName:"Instrument nomi", instCategory:"Kategoriya", instSave:"Saqlash", instCancel:"Bekor qilish", instErrName:"Nom 3–12 ta harf yoki raqamdan iborat bo'lsin", instErrDup:"Bu instrument allaqachon mavjud", setNews:"Yangiliklar", newsFormAdd:"Yangi yangilik", newsFormEdit:"Nomlarni tahrirlash", newsNameErr:"Kamida bitta nom kiriting", instDelete:"O'chirish", alarmOpen:"Ochilish", alarmClose:"Yopilish", alarmOpened:"bozor ochildi", alarmClosed:"bozor yopildi", newsEmpty:"Yangiliklar qo'shilmagan. Uch nuqta → Sozlash orqali tanlang.", newsSelectAll:"Hammasini belgilash", newsClear:"Tozalash",
@@ -1251,8 +1243,7 @@
       tabCalculator:"Калькулятор", tabSettings:"Настройки",
       tabForexTimes:"Время рынков",
       timezoneLabel:"Часовой пояс", languageLabel:"Язык", sessionOpen:"ОТКРЫТО", sessionClosed:"ЗАКРЫТО",
-      fxWorkHours:"Часы работы",
-      tickerOpensIn:"до открытия", tickerClosesIn:"до закрытия", overlapBadge:"пересекается",
+      tickerOpensIn:"до открытия", tickerClosesIn:"до закрытия",
       hourAbbr:"ч", minuteAbbr:"м", dayAbbr:"д", tabTradeTimes:"Время торговли", ttTitle:"Лучшее время для торговли", themeLabel:"Тема", themeLight:"Светлая", themeDark:"Тёмная", themeSystem:"Системная", calcTitle:"Профит-калькулятор", fxTitle:"Время рынков", ttLiquidity:"Шкала ликвидности", ttEmptyFilter:"В фильтре ничего не выбрано", ttEmptyGroup:"В выбранной группе нет инструментов", ttAdd:"+ Добавить", ttConfirm:"Удалить?", ttTypeForex:"Forex", ttTypeMetal:"Металлы", ttTypeIndex:"Индексы", pointsUnit:"пункт", marketsSelectLabel:"Выбор рынков",
       tabNews:"Новостная инструкция", newsTitle:"Новостная инструкция", newsHead:"Новость",
       newsSort:"Сортировка", newsSelect:"Выбор", newsConfig:"Настройка", setInstruments:"Инструменты", instAdd:"Добавить новый", instName:"Название инструмента", instCategory:"Категория", instSave:"Сохранить", instCancel:"Отмена", instErrName:"Название — от 3 до 12 букв или цифр", instErrDup:"Такой инструмент уже существует", setNews:"Новости", newsFormAdd:"Новая новость", newsFormEdit:"Редактирование названий", newsNameErr:"Введите хотя бы одно название", instDelete:"Удалить", alarmOpen:"Открытие", alarmClose:"Закрытие", alarmOpened:"рынок открылся", alarmClosed:"рынок закрылся", newsEmpty:"Новости не добавлены. Выберите через три точки → Настройка.", newsSelectAll:"Выбрать все", newsClear:"Очистить",
@@ -1265,8 +1256,7 @@
       tabCalculator:"Calculator", tabSettings:"Settings",
       tabForexTimes:"Market times",
       timezoneLabel:"Time zone", languageLabel:"Language", sessionOpen:"OPEN", sessionClosed:"CLOSED",
-      fxWorkHours:"Trading hours",
-      tickerOpensIn:"until open", tickerClosesIn:"until close", overlapBadge:"overlaps",
+      tickerOpensIn:"until open", tickerClosesIn:"until close",
       hourAbbr:"h", minuteAbbr:"m", dayAbbr:"d", tabTradeTimes:"Trading time", ttTitle:"Best trading times", themeLabel:"Theme", themeLight:"Light", themeDark:"Dark", themeSystem:"System", calcTitle:"Profit Calculator", fxTitle:"Market times", ttLiquidity:"Liquidity scale", ttEmptyFilter:"Nothing selected in the filter", ttEmptyGroup:"No instruments in the selected group", ttAdd:"+ Add", ttConfirm:"Delete?", ttTypeForex:"Forex", ttTypeMetal:"Metals", ttTypeIndex:"Indices", pointsUnit:"point", marketsSelectLabel:"Select markets",
       tabNews:"News instruction", newsTitle:"News instruction", newsHead:"News",
       newsSort:"Sort", newsSelect:"Select", newsConfig:"Configure", setInstruments:"Instruments", instAdd:"Add new", instName:"Instrument name", instCategory:"Category", instSave:"Save", instCancel:"Cancel", instErrName:"Name must be 3–12 letters or digits", instErrDup:"This instrument already exists", setNews:"News", newsFormAdd:"New news item", newsFormEdit:"Edit names", newsNameErr:"Enter at least one name", instDelete:"Delete", alarmOpen:"Open", alarmClose:"Close", alarmOpened:"market opened", alarmClosed:"market closed", newsEmpty:"No news added yet. Choose them via the three dots → Configure.", newsSelectAll:"Select all", newsClear:"Clear",
@@ -1856,14 +1846,13 @@
           '<circle cx="7" cy="5" r="1.4"/><circle cx="13" cy="5" r="1.4"/>' +
           '<circle cx="7" cy="10" r="1.4"/><circle cx="13" cy="10" r="1.4"/>' +
           '<circle cx="7" cy="15" r="1.4"/><circle cx="13" cy="15" r="1.4"/></svg></div>' +
-        '<div class="session-body">' +
-          '<div class="session-top">' +
-            '<div class="session-name"><span class="flag">' + flagEmoji(MARKET_CC[id]) + '</span>' + m[state.lang] + (overflowed ? ' <span class="overlap-badge">' + t.overlapBadge + '</span>' : '') + '</div>' +
-            '<div class="session-status ' + (open ? 'open' : 'closed') + '">' + (open ? t.sessionOpen : t.sessionClosed) + '</div>' +
-          '</div>' +
-          '<div class="session-time"><span class="time-left"><i class="session-dot" style="background:'+m.color+'"></i>' + t.fxWorkHours + ': ' + localOpen + '–' + localClose + '</span>' +
-            '<button type="button" class="alarm-btn' + (alarmActive(id) ? ' active' : '') + '" aria-label="alarm">' + ALARM_ICON + '</button></div>' +
-        '</div>';
+        '<span class="flag">' + flagEmoji(MARKET_CC[id]) + '</span>' +
+        '<div class="s-name">' +
+          '<div class="s-top"><i class="session-dot" style="background:' + m.color + '"></i><span class="session-name">' + shortName(m) + '</span></div>' +
+          '<div class="session-status ' + (open ? 'open' : 'closed') + '">' + (open ? t.sessionOpen : t.sessionClosed) + '</div>' +
+        '</div>' +
+        '<div class="s-time"><span class="s-time-in' + (overflowed ? ' clash' : '') + '">' + localOpen + '–' + localClose + '</span></div>' +
+        '<button type="button" class="alarm-btn' + (alarmActive(id) ? ' active' : '') + '" aria-label="alarm">' + ALARM_ICON + '</button>';
 
       card.querySelector('.alarm-btn').addEventListener('click', (e) => { e.stopPropagation(); openAlarmSheet(id); });
       card.addEventListener('click', (e) => {
