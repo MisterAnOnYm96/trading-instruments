@@ -530,9 +530,11 @@
   .row2 .field.lot-w70{ flex:2.2; min-width:0; }
   .row2 .field.lot-w30{ flex:1; min-width:0; }
   .lot-ig{ position:relative; display:flex; align-items:center; }
-  .lot-ig input{ padding-right:50px; }
+  .lot-ig input{ padding-right:34px; }
+  .row2 .field.lot-w-pct{ flex:.9; min-width:0; }
+  .row2 .field.lot-w-amt{ flex:1.2; min-width:0; }
+  .row2 .field.lot-w-spr{ flex:1; min-width:0; }
   .lot-suffix{ position:absolute; right:12px; color:var(--text-faint); font-size:11px; font-weight:600; pointer-events:none; }
-  .lot-grid.disabled .label{ opacity:.5; }
   .lot-result{ margin-top:4px; background:var(--card); border:1px solid var(--border-soft); border-radius:16px; padding:12px; }
   .lot-result-title{ text-align:center; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:10px; }
   .lot-cards{ display:flex; gap:8px; }
@@ -992,7 +994,7 @@
   <div class="ticket screen" id="screen-lot">
     <div class="tt-top"><div class="tt-title" id="lbl-lot-title">Lot kalkulyatori</div></div>
     <div class="row2">
-      <div class="field lot-w70"><span class="label">Instrument</span><select id="lot-pair" disabled><option>XAUUSD</option></select></div>
+      <div class="field lot-w70"><span class="label">Instrument</span><select id="lot-pair"></select></div>
       <div class="field lot-w30"><span class="label" id="lbl-lot-cur">Valyuta</span><select id="lot-currency" disabled><option>USD</option></select></div>
     </div>
     <div class="row2">
@@ -1000,13 +1002,9 @@
       <div class="field"><span class="label">Stop-loss</span><div class="lot-ig"><input type="number" id="lot-stop" value="1000" step="1" inputmode="numeric"><span class="lot-suffix" id="lbl-lot-points">punkt</span></div></div>
     </div>
     <div class="row2">
-      <div class="field"><span class="label">Risk %</span><div class="lot-ig"><input type="number" id="lot-riskpct" value="100" step="0.1" inputmode="decimal"><span class="lot-suffix">%</span></div></div>
-      <div class="field"><span class="label">Risk $</span><div class="lot-ig"><input type="text" id="lot-riskamt" value="40.00" inputmode="decimal" autocomplete="off"><span class="lot-suffix">USD</span></div></div>
-    </div>
-    <div class="row2 lot-grid disabled" id="lot-grid">
-      <div class="field"><span class="label">Ask</span><input type="text" id="lot-ask" value="3650.000" inputmode="decimal" disabled></div>
-      <div class="field"><span class="label">Spread</span><input type="text" id="lot-spread" value="0.000" inputmode="decimal" disabled></div>
-      <div class="field tpsl"><span class="label">Sets</span><button type="button" class="tpsl-btn" id="lot-sets" aria-pressed="false" aria-label="Sets"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l4 4 7-9"/></svg></button></div>
+      <div class="field lot-w-pct"><span class="label">Risk %</span><div class="lot-ig"><input type="number" id="lot-riskpct" value="100" min="0" max="100" step="0.1" inputmode="decimal"><span class="lot-suffix">%</span></div></div>
+      <div class="field lot-w-amt"><span class="label">Risk $</span><div class="lot-ig"><input type="text" id="lot-riskamt" value="40.00" inputmode="decimal" autocomplete="off"><span class="lot-suffix">USD</span></div></div>
+      <div class="field lot-w-spr"><span class="label">Spread</span><input type="text" id="lot-spread" value="0.000" inputmode="decimal" autocomplete="off"></div>
     </div>
     <div class="lot-result">
       <div class="lot-result-title" id="lbl-lot-rec">Tavsiya qilingan</div>
@@ -1324,6 +1322,7 @@
   };
 
   const $ = id => document.getElementById(id);
+  let lotRecalc = () => {}; // set by the Lot kalkulyatori; called when the shared instrument changes
 
   // all persistent storage goes through here; every call is failure-safe (missing key, corrupt JSON, no storage)
   const store = {
@@ -1351,20 +1350,23 @@
 
   function populateInstruments(){
     const t = I18N[state.lang];
-    instrumentSelect.innerHTML = '';
-    INSTRUMENTS.forEach(cat => {
-      if(!cat.items.length) return;
-      const group = document.createElement('optgroup');
-      group.label = cat.group === 'forex' ? t.groupForex : t.groupMetal;
-      cat.items.forEach(inst => {
-        const opt = document.createElement('option');
-        opt.value = inst.code;
-        opt.textContent = inst.name;
-        group.appendChild(opt);
+    [instrumentSelect, $('lot-pair')].forEach(sel => { // the profit calculator and the lot calculator share one list
+      sel.innerHTML = '';
+      INSTRUMENTS.forEach(cat => {
+        if(!cat.items.length) return;
+        const group = document.createElement('optgroup');
+        group.label = cat.group === 'forex' ? t.groupForex : t.groupMetal;
+        cat.items.forEach(inst => {
+          const opt = document.createElement('option');
+          opt.value = inst.code;
+          opt.textContent = inst.name;
+          group.appendChild(opt);
+        });
+        sel.appendChild(group);
       });
-      instrumentSelect.appendChild(group);
+      sel.value = state.instrument;
     });
-    instrumentSelect.value = state.instrument;
+    lotRecalc();
   }
 
   // thousands separated by a space, decimal comma: 15 225 / 4 082,120
@@ -1487,9 +1489,15 @@
 
   instrumentSelect.addEventListener('change', () => {
     state.instrument = instrumentSelect.value;
+    $('lot-pair').value = state.instrument;
     reformatPriceValues();
     calculate();
     renderNews();
+    lotRecalc();
+  });
+  $('lot-pair').addEventListener('change', () => { // choosing it here changes it everywhere
+    instrumentSelect.value = $('lot-pair').value;
+    instrumentSelect.dispatchEvent(new Event('change'));
   });
 
   function priceDecimals(){ const s = currentSpec(); return s ? s.decimals : 3; }
@@ -3372,10 +3380,9 @@
     $('lbl-lot-damage').textContent = t.lotSpreadLoss;
   }
   (function lotCalculator(){
-    const account = $('lot-account'), riskPct = $('lot-riskpct'), riskAmt = $('lot-riskamt'), stop = $('lot-stop');
+    const account = $('lot-account'), riskPct = $('lot-riskpct'), riskAmt = $('lot-riskamt'), stop = $('lot-stop'), spread = $('lot-spread');
     const recLot = $('lot-rec-lot'), recDamage = $('lot-rec-spread');
-    const ask = $('lot-ask'), spread = $('lot-spread'), setsBtn = $('lot-sets'), grid = $('lot-grid');
-    const valuePerPointPerLot = 0.10, contractSize = 100;
+    const REF_RATE = { USDJPY: 150, USDCHF: 0.9, USDCAD: 1.4 }; // only used for pairs not quoted in USD
 
     function parseNum(str){
       if(!str) return 0;
@@ -3385,19 +3392,34 @@
       const parts = num.toFixed(2).split('.');
       return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + '.' + parts[1];
     }
-    function fmtPrice(el){
-      const num = parseFloat(el.value.replace(/[^\d.]/g, '')) || 0;
-      el.value = num.toFixed(3);
-      calc();
+    // contract size, size of one point and the USD value of one point come from the shared instrument
+    function spec(){
+      const s = currentSpec() || { contract: 100, decimals: 3, quoteIsUSD: true, code: 'XAUUSD' };
+      let rate = 1;
+      if(!s.quoteIsUSD){
+        rate = parseNumInput($('openPrice').value) || REF_RATE[s.code] || 1;
+      }
+      return { contract: s.contract, decimals: s.decimals, rate };
     }
     function calc(){
+      const s = spec();
       const risk = parseNum(riskAmt.value);
       const stopLoss = parseFloat(stop.value) || 1;
-      const sp = setsBtn.classList.contains('active') ? (parseFloat(spread.value) || 0) : 0;
-      const lot = risk / ((stopLoss + sp * 1000) * valuePerPointPerLot);
+      const sp = parseFloat(spread.value) || 0;
+      const valuePerPoint = s.contract * Math.pow(10, -s.decimals) / s.rate; // USD per point per 1 lot
+      const lot = risk / ((stopLoss + sp * Math.pow(10, s.decimals)) * valuePerPoint);
       recLot.innerHTML = lot.toFixed(2) + ' <span>lot</span>';
-      recDamage.innerHTML = fmt(lot * sp * contractSize) + ' <span>USD</span>';
+      recDamage.innerHTML = fmt(lot * sp * s.contract / s.rate) + ' <span>USD</span>';
     }
+    // the shared instrument changed: spread gets that instrument's number of decimals
+    function onInstrument(){
+      const s = spec();
+      spread.placeholder = (0).toFixed(s.decimals);
+      spread.value = (parseFloat(spread.value) || 0).toFixed(s.decimals);
+      calc();
+    }
+    lotRecalc = onInstrument;
+
     // keeps the thousands separators while typing without moving the caret
     function fmtWithCaret(el){
       const value = el.value, caret = el.selectionStart;
@@ -3416,22 +3438,15 @@
       try{ el.setSelectionRange(pos, pos); }catch(err){}
     }
 
-    setsBtn.addEventListener('click', () => {
-      const on = !setsBtn.classList.contains('active');
-      setsBtn.classList.toggle('active', on);
-      setsBtn.setAttribute('aria-pressed', on);
-      ask.disabled = !on;
-      spread.disabled = !on;
-      grid.classList.toggle('disabled', !on);
-      calc();
-    });
     riskPct.addEventListener('input', () => {
+      if((parseFloat(riskPct.value) || 0) > 100) riskPct.value = '100';       // risk can't be more than 100 %
       riskAmt.value = fmt(parseNum(account.value) * (parseFloat(riskPct.value) || 0) / 100);
       calc();
     });
     riskAmt.addEventListener('input', () => {
       fmtWithCaret(riskAmt);
       const acc = parseNum(account.value);
+      if(parseNum(riskAmt.value) > acc) riskAmt.value = fmt(acc);              // ...or more than the deposit
       if(acc > 0) riskPct.value = parseFloat(((parseNum(riskAmt.value) / acc) * 100).toFixed(2));
       calc();
     });
@@ -3443,11 +3458,9 @@
     account.addEventListener('blur', () => { account.value = fmt(parseNum(account.value)); calc(); });
     riskAmt.addEventListener('blur', () => { riskAmt.value = fmt(parseNum(riskAmt.value)); calc(); });
     stop.addEventListener('input', calc);
-    [ask, spread].forEach(el => {
-      el.addEventListener('input', () => { el.value = el.value.replace(/[^\d.]/g, ''); calc(); });
-      el.addEventListener('blur', () => fmtPrice(el));
-    });
-    calc();
+    spread.addEventListener('input', () => { spread.value = spread.value.replace(/[^\d.]/g, ''); calc(); });
+    spread.addEventListener('blur', () => { spread.value = (parseFloat(spread.value) || 0).toFixed(spec().decimals); calc(); });
+    onInstrument();
   })();
 
   setInterval(() => { renderClock(); checkVibrations(); }, 1000);
