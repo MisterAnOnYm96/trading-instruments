@@ -774,9 +774,15 @@
 
     <div class="tt-top"><div class="tt-title" id="lbl-calc-title">Profit kalkulyator</div></div>
 
-    <div class="field">
-      <span class="label" id="lbl-instrument">Instrument</span>
-      <select id="instrument"></select>
+    <div class="row2">
+      <div class="field lot-w70">
+        <span class="label" id="lbl-instrument">Instrument</span>
+        <select id="instrument"></select>
+      </div>
+      <div class="field lot-w30">
+        <span class="label" id="lbl-calc-cur">Valyuta</span>
+        <select id="calc-currency" disabled><option>USD</option></select>
+      </div>
     </div>
 
     <div class="field">
@@ -994,17 +1000,17 @@
   <div class="ticket screen" id="screen-lot">
     <div class="tt-top"><div class="tt-title" id="lbl-lot-title">Lot kalkulyatori</div></div>
     <div class="row2">
-      <div class="field lot-w70"><span class="label">Instrument</span><select id="lot-pair"></select></div>
+      <div class="field lot-w70"><span class="label" id="lbl-lot-instr">Instrument</span><select id="lot-pair"></select></div>
       <div class="field lot-w30"><span class="label" id="lbl-lot-cur">Valyuta</span><select id="lot-currency" disabled><option>USD</option></select></div>
     </div>
     <div class="row2">
       <div class="field"><span class="label" id="lbl-lot-account">Depozit ($)</span><input type="text" id="lot-account" value="40.00" inputmode="decimal" autocomplete="off"></div>
-      <div class="field"><span class="label">Stop-loss</span><div class="lot-ig"><input type="number" id="lot-stop" value="1000" step="1" inputmode="numeric"><span class="lot-suffix" id="lbl-lot-points">punkt</span></div></div>
+      <div class="field"><span class="label" id="lbl-lot-stop">Stop-loss</span><div class="lot-ig"><input type="number" id="lot-stop" value="1000" step="1" inputmode="numeric"><span class="lot-suffix" id="lbl-lot-points">punkt</span></div></div>
     </div>
     <div class="row2">
-      <div class="field lot-w-pct"><span class="label">Risk %</span><div class="lot-ig"><input type="number" id="lot-riskpct" value="100" min="0" max="100" step="0.1" inputmode="decimal"><span class="lot-suffix">%</span></div></div>
-      <div class="field lot-w-amt"><span class="label">Risk $</span><div class="lot-ig"><input type="text" id="lot-riskamt" value="40.00" inputmode="decimal" autocomplete="off"><span class="lot-suffix">USD</span></div></div>
-      <div class="field lot-w-spr"><span class="label">Spread</span><input type="text" id="lot-spread" value="0.000" inputmode="decimal" autocomplete="off"></div>
+      <div class="field lot-w-pct"><span class="label" id="lbl-lot-riskpct">Risk %</span><div class="lot-ig"><input type="number" id="lot-riskpct" value="100" min="0" max="100" step="0.1" inputmode="decimal"><span class="lot-suffix">%</span></div></div>
+      <div class="field lot-w-amt"><span class="label" id="lbl-lot-riskamt">Risk $</span><div class="lot-ig"><input type="text" id="lot-riskamt" value="40.00" inputmode="decimal" autocomplete="off"><span class="lot-suffix">USD</span></div></div>
+      <div class="field lot-w-spr"><span class="label" id="lbl-lot-spread">Spread</span><input type="text" id="lot-spread" value="0.000" inputmode="decimal" autocomplete="off"></div>
     </div>
     <div class="lot-result">
       <div class="lot-result-title" id="lbl-lot-rec">Tavsiya qilingan</div>
@@ -3365,9 +3371,9 @@
   applyTheme();
 
   // ---- Lot kalkulyatori ----
-  Object.assign(I18N.uz, { tabLot:"Lot kalkulyatori", lotTitle:"Lot kalkulyatori", lotCurrency:"Valyuta", lotRecommended:"Tavsiya qilingan", lotSpreadLoss:"Spread zarari" });
-  Object.assign(I18N.ru, { tabLot:"Калькулятор лота", lotTitle:"Калькулятор лота", lotCurrency:"Валюта", lotRecommended:"Рекомендуется", lotSpreadLoss:"Убыток от спреда" });
-  Object.assign(I18N.en, { tabLot:"Lot calculator", lotTitle:"Lot Calculator", lotCurrency:"Currency", lotRecommended:"Recommended", lotSpreadLoss:"Spread loss" });
+  Object.assign(I18N.uz, { tabLot:"Lot kalkulyatori", lotTitle:"Lot kalkulyatori", lotCurrency:"Valyuta", lotRecommended:"Tavsiya qilingan", lotSpreadLoss:"Spread zarari", lotStop:"Stop-loss", lotRiskPct:"Risk %", lotRiskAmt:"Risk $", lotSpread:"Spread", lotUnit:"lot" });
+  Object.assign(I18N.ru, { tabLot:"Калькулятор лота", lotTitle:"Калькулятор лота", lotCurrency:"Валюта", lotRecommended:"Рекомендуется", lotSpreadLoss:"Убыток от спреда", lotStop:"Стоп-лосс", lotRiskPct:"Риск %", lotRiskAmt:"Риск $", lotSpread:"Спред", lotUnit:"лот" });
+  Object.assign(I18N.en, { tabLot:"Lot calculator", lotTitle:"Lot Calculator", lotCurrency:"Currency", lotRecommended:"Recommended", lotSpreadLoss:"Spread loss", lotStop:"Stop-loss", lotRiskPct:"Risk %", lotRiskAmt:"Risk $", lotSpread:"Spread", lotUnit:"lot" });
   function lotApplyLang(){
     const t = I18N[state.lang];
     $('lbl-tab-lot').textContent = t.tabLot;
@@ -3378,6 +3384,13 @@
     $('lbl-lot-rec').textContent = t.lotRecommended;
     $('lbl-lot-size').textContent = t.lots;
     $('lbl-lot-damage').textContent = t.lotSpreadLoss;
+    $('lbl-lot-instr').textContent = t.instrument;
+    $('lbl-lot-stop').textContent = t.lotStop;
+    $('lbl-lot-riskpct').textContent = t.lotRiskPct;
+    $('lbl-lot-riskamt').textContent = t.lotRiskAmt;
+    $('lbl-lot-spread').textContent = t.lotSpread;
+    $('lbl-calc-cur').textContent = t.lotCurrency;
+    lotRecalc(); // refreshes the translated "lot" unit in the result
   }
   (function lotCalculator(){
     const account = $('lot-account'), riskPct = $('lot-riskpct'), riskAmt = $('lot-riskamt'), stop = $('lot-stop'), spread = $('lot-spread');
@@ -3408,7 +3421,7 @@
       const sp = parseFloat(spread.value) || 0;
       const valuePerPoint = s.contract * Math.pow(10, -s.decimals) / s.rate; // USD per point per 1 lot
       const lot = risk / ((stopLoss + sp * Math.pow(10, s.decimals)) * valuePerPoint);
-      recLot.innerHTML = lot.toFixed(2) + ' <span>lot</span>';
+      recLot.innerHTML = lot.toFixed(2) + ' <span>' + I18N[state.lang].lotUnit + '</span>';
       recDamage.innerHTML = fmt(lot * sp * s.contract / s.rate) + ' <span>USD</span>';
     }
     // the shared instrument changed: spread gets that instrument's number of decimals
