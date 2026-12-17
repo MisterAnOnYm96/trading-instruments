@@ -526,6 +526,12 @@
   .tt-iconbtn.spin svg{ animation: eco-spin 1s linear infinite; }
   @keyframes eco-spin{ to{ transform:rotate(360deg); } }
 
+  .cur-row{ display:flex; gap:8px; }
+  .cur-row select{ flex:1; min-width:0; }
+  .cur-add{ flex:none; width:46px; border-radius:13px; border:1px solid var(--border); background:var(--card); color:var(--gold); font-size:22px; line-height:1; cursor:pointer; padding:0; }
+  .cur-form{ display:flex; gap:8px; margin-top:8px; }
+  .cur-form input{ flex:1; min-width:0; text-transform:uppercase; }
+  .cur-save{ flex:none; padding:0 16px; border-radius:13px; border:1px solid var(--buy-dim); background:var(--buy-soft); color:var(--buy); font-family:'Manrope',sans-serif; font-weight:700; font-size:13px; cursor:pointer; }
   /* ---- Lot kalkulyatori ---- */
   .row2 .field.lot-w70{ flex:2.2; min-width:0; }
   .row2 .field.lot-w30{ flex:1; min-width:0; }
@@ -781,7 +787,7 @@
       </div>
       <div class="field lot-w30">
         <span class="label" id="lbl-calc-cur">Valyuta</span>
-        <select id="calc-currency" disabled><option>USD</option></select>
+        <select id="calc-currency"></select>
       </div>
     </div>
 
@@ -880,6 +886,19 @@
         <button data-val="ru">Русский</button>
         <button data-val="en">English</button>
       </div>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <span class="label" id="lbl-set-currency">Valyuta</span>
+      <div class="cur-row">
+        <select id="set-currency"></select>
+        <button type="button" class="cur-add" id="cur-add-btn" aria-label="Add">+</button>
+      </div>
+      <div class="cur-form" id="cur-form" hidden>
+        <input type="text" id="cur-code" maxlength="3" placeholder="GBP" autocapitalize="characters" autocomplete="off" spellcheck="false">
+        <button type="button" class="cur-save" id="cur-save">Saqlash</button>
+      </div>
+      <div class="inst-error" id="cur-error"></div>
     </div>
 
     <button class="set-row" id="open-instruments" type="button">
@@ -1001,7 +1020,7 @@
     <div class="tt-top"><div class="tt-title" id="lbl-lot-title">Lot kalkulyatori</div></div>
     <div class="row2">
       <div class="field lot-w70"><span class="label" id="lbl-lot-instr">Instrument</span><select id="lot-pair"></select></div>
-      <div class="field lot-w30"><span class="label" id="lbl-lot-cur">Valyuta</span><select id="lot-currency" disabled><option>USD</option></select></div>
+      <div class="field lot-w30"><span class="label" id="lbl-lot-cur">Valyuta</span><select id="lot-currency"></select></div>
     </div>
     <div class="row2">
       <div class="field"><span class="label" id="lbl-lot-account">Depozit ($)</span><input type="text" id="lot-account" value="40.00" inputmode="decimal" autocomplete="off"></div>
@@ -3371,9 +3390,9 @@
   applyTheme();
 
   // ---- Lot kalkulyatori ----
-  Object.assign(I18N.uz, { tabLot:"Lot kalkulyatori", lotTitle:"Lot kalkulyatori", lotCurrency:"Valyuta", lotRecommended:"Tavsiya qilingan", lotSpreadLoss:"Spread zarari", lotStop:"Stop-loss", lotRiskPct:"Risk %", lotRiskAmt:"Risk $", lotSpread:"Spread", lotUnit:"lot" });
-  Object.assign(I18N.ru, { tabLot:"Калькулятор лота", lotTitle:"Калькулятор лота", lotCurrency:"Валюта", lotRecommended:"Рекомендуется", lotSpreadLoss:"Убыток от спреда", lotStop:"Стоп-лосс", lotRiskPct:"Риск %", lotRiskAmt:"Риск $", lotSpread:"Спред", lotUnit:"лот" });
-  Object.assign(I18N.en, { tabLot:"Lot calculator", lotTitle:"Lot Calculator", lotCurrency:"Currency", lotRecommended:"Recommended", lotSpreadLoss:"Spread loss", lotStop:"Stop-loss", lotRiskPct:"Risk %", lotRiskAmt:"Risk $", lotSpread:"Spread", lotUnit:"lot" });
+  Object.assign(I18N.uz, { tabLot:"Lot kalkulyatori", lotTitle:"Lot kalkulyatori", lotCurrency:"Valyuta", lotRecommended:"Tavsiya qilingan", lotSpreadLoss:"Spread zarari", lotStop:"Stop-loss", lotRiskPct:"Risk %", lotRiskAmt:"Risk $", lotSpread:"Spread", lotUnit:"lot", curErrCode:"Valyuta kodi 3 ta harf bo'lsin", curErrDup:"Bu valyuta allaqachon mavjud" });
+  Object.assign(I18N.ru, { tabLot:"Калькулятор лота", lotTitle:"Калькулятор лота", lotCurrency:"Валюта", lotRecommended:"Рекомендуется", lotSpreadLoss:"Убыток от спреда", lotStop:"Стоп-лосс", lotRiskPct:"Риск %", lotRiskAmt:"Риск $", lotSpread:"Спред", lotUnit:"лот", curErrCode:"Код валюты — 3 буквы", curErrDup:"Такая валюта уже есть" });
+  Object.assign(I18N.en, { tabLot:"Lot calculator", lotTitle:"Lot Calculator", lotCurrency:"Currency", lotRecommended:"Recommended", lotSpreadLoss:"Spread loss", lotStop:"Stop-loss", lotRiskPct:"Risk %", lotRiskAmt:"Risk $", lotSpread:"Spread", lotUnit:"lot", curErrCode:"Currency code must be 3 letters", curErrDup:"This currency already exists" });
   function lotApplyLang(){
     const t = I18N[state.lang];
     $('lbl-tab-lot').textContent = t.tabLot;
@@ -3390,6 +3409,8 @@
     $('lbl-lot-riskamt').textContent = t.lotRiskAmt;
     $('lbl-lot-spread').textContent = t.lotSpread;
     $('lbl-calc-cur').textContent = t.lotCurrency;
+    $('lbl-set-currency').textContent = t.lotCurrency;
+    $('cur-save').textContent = t.instSave;
     lotRecalc(); // refreshes the translated "lot" unit in the result
   }
   (function lotCalculator(){
@@ -3475,6 +3496,48 @@
     spread.addEventListener('blur', () => { spread.value = (parseFloat(spread.value) || 0).toFixed(spec().decimals); calc(); });
     onInstrument();
   })();
+
+  // ---- Valyuta: list kept in Settings; only the "Valyuta" fields of the two calculators use it ----
+  state.currencyList = ['USD', 'EUR'];
+  state.currency = 'USD';
+  const CURRENCY_KEY = 'currency-settings';
+  const CURRENCY_FIELDS = ['calc-currency', 'lot-currency', 'set-currency'];
+  function currencyFill(){
+    CURRENCY_FIELDS.forEach(id => {
+      const sel = $(id);
+      sel.innerHTML = state.currencyList.map(code => '<option value="' + code + '">' + code + '</option>').join('');
+      sel.value = state.currency;
+    });
+  }
+  function setCurrency(code){
+    state.currency = code;
+    currencyFill();
+    store.set(CURRENCY_KEY, { list: state.currencyList, selected: state.currency });
+  }
+  CURRENCY_FIELDS.forEach(id => $(id).addEventListener('change', (e) => setCurrency(e.target.value)));
+  $('cur-add-btn').addEventListener('click', () => {
+    $('cur-form').hidden = !$('cur-form').hidden;
+    $('cur-error').textContent = '';
+    if(!$('cur-form').hidden) $('cur-code').focus();
+  });
+  $('cur-save').addEventListener('click', () => {
+    const t = I18N[state.lang];
+    const code = $('cur-code').value.toUpperCase().replace(/[^A-Z]/g, '');
+    if(code.length !== 3){ $('cur-error').textContent = t.curErrCode; return; }
+    if(state.currencyList.includes(code)){ $('cur-error').textContent = t.curErrDup; return; }
+    state.currencyList.push(code);
+    $('cur-code').value = '';
+    $('cur-error').textContent = '';
+    $('cur-form').hidden = true;
+    setCurrency(code);
+  });
+  currencyFill();
+  store.getJSON(CURRENCY_KEY).then(d => {
+    if(d && Array.isArray(d.list)){
+      const list = d.list.filter(x => typeof x === 'string' && /^[A-Z]{3}$/.test(x));
+      if(list.length){ state.currencyList = list; state.currency = list.includes(d.selected) ? d.selected : list[0]; currencyFill(); }
+    }
+  });
 
   setInterval(() => { renderClock(); checkVibrations(); }, 1000);
   setInterval(() => { updateMarketHours(); renderSessions(); renderTicker(); }, 30000);
