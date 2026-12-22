@@ -399,6 +399,8 @@
   }
   .news-gold.down{ background:rgba(var(--sell-rgb),.16); color:var(--sell); box-shadow:inset 0 0 0 1px var(--sell-dim); }
   .news-gold.dim{ background:rgba(var(--ink-rgb),.05); color:var(--text-faint); box-shadow:inset 0 0 0 1px var(--border); opacity:.55; }
+  .news-gold{ cursor:pointer; }
+  #screen-news.sort .news-gold, #screen-news.sel .news-gold{ cursor:default; }
   .news-gold.cfg{ cursor:pointer; }
   #screen-news.cfg .news-box{ display:flex; opacity:1; }
   #screen-news.cfg .news-idx{ pointer-events:none; }
@@ -2144,12 +2146,16 @@
         gold.className = 'news-gold ' + gd;
         gold.innerHTML = gd === 'up' ? NEWS_UP : NEWS_DN;
       }
-      idx.addEventListener('click', () => { state.newsFlip[k] = !state.newsFlip[k]; draw(); });
+      // the arrow box is the switch (green/up <-> red/down); the name does nothing, and Sort / Select modes disable it
       gold.addEventListener('click', () => {
-        if(!cfgMode) return;
-        const cycle = ['up', 'down', 'none'];
-        setNewsEff(k, cycle[(cycle.indexOf(getNewsEff(k)) + 1) % cycle.length]);
-        draw();
+        if(newsMode === 'cfg'){
+          const cycle = ['up', 'down', 'none'];
+          setNewsEff(k, cycle[(cycle.indexOf(getNewsEff(k)) + 1) % cycle.length]);
+          draw();
+        } else if(!newsMode){
+          state.newsFlip[k] = !state.newsFlip[k];
+          draw();
+        }
       });
       chk.addEventListener('click', () => {
         const v = chk.getAttribute('aria-pressed') !== 'true';
