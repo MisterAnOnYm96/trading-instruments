@@ -960,9 +960,12 @@
       <div class="inst-form" id="newsform" hidden>
         <div class="ios-section-title" id="lbl-newsform-title">Yangi yangilik</div>
         <div class="ios-group">
-          <div class="ios-row ios-field"><span class="ios-label">O'zbek</span><input type="text" class="ios-input" id="nf-uz" maxlength="80" autocomplete="off"></div>
-          <div class="ios-row ios-field"><span class="ios-label">Русский</span><input type="text" class="ios-input" id="nf-ru" maxlength="80" autocomplete="off"></div>
+          <div class="ios-row ios-field"><span class="ios-label" id="lbl-nf-title">Sarlavha</span><input type="text" class="ios-input" id="nf-title" maxlength="80" autocomplete="off"></div>
+        </div>
+        <div class="ios-group">
           <div class="ios-row ios-field"><span class="ios-label">English</span><input type="text" class="ios-input" id="nf-en" maxlength="80" autocomplete="off"></div>
+          <div class="ios-row ios-field"><span class="ios-label">Русский</span><input type="text" class="ios-input" id="nf-ru" maxlength="80" autocomplete="off"></div>
+          <div class="ios-row ios-field"><span class="ios-label">O'zbek</span><input type="text" class="ios-input" id="nf-uz" maxlength="80" autocomplete="off"></div>
         </div>
         <div class="inst-error" id="newsform-error"></div>
         <div class="ios-group">
@@ -1305,7 +1308,7 @@
       tickerOpensIn:"ochilguncha", tickerClosesIn:"yopilguncha",
       hourAbbr:"s", minuteAbbr:"d", dayAbbr:"k", tabTradeTimes:"Savdo vaqti", ttTitle:"Eng yaxshi savdo vaqtlari", themeLabel:"Mavzu", themeLight:"Yorug'", themeDark:"Qorong'u", themeSystem:"Tizim", calcTitle:"Profit kalkulyator", fxTitle:"Bozor vaqtlari", ttLiquidity:"Likvidlik shkalasi", ttEmptyFilter:"Filtrda hech narsa tanlanmagan", ttEmptyGroup:"Tanlangan guruhda instrumentlar yo'q", ttAdd:"+ Qo'shish", ttConfirm:"O'chirish?", ttTypeForex:"Forex", ttTypeMetal:"Metall", ttTypeIndex:"Indeks", pointsUnit:"punkt", marketsSelectLabel:"Bozorlarni tanlash",
       tabNews:"Yangilik ko'rsatmasi", newsTitle:"Yangilik ko'rsatmasi", newsHead:"Yangilik",
-      newsSort:"Tartiblash", newsSelect:"Belgilash", newsConfig:"Sozlash", setInstruments:"Instrumentlar", instAdd:"Yangi qo'shish", instName:"Instrument nomi", instCategory:"Kategoriya", instSave:"Saqlash", instCancel:"Bekor qilish", instErrName:"Nom 3–12 ta harf yoki raqamdan iborat bo'lsin", instErrDup:"Bu instrument allaqachon mavjud", setNews:"Yangiliklar", newsFormAdd:"Yangi yangilik", newsFormEdit:"Nomlarni tahrirlash", newsNameErr:"Kamida bitta nom kiriting", instDelete:"O'chirish", alarmOpen:"Ochilish", alarmClose:"Yopilish", alarmOpened:"bozor ochildi", alarmClosed:"bozor yopildi", newsEmpty:"Yangiliklar qo'shilmagan. Uch nuqta → Sozlash orqali tanlang.", newsSelectAll:"Hammasini belgilash", newsClear:"Tozalash",
+      newsSort:"Tartiblash", newsSelect:"Belgilash", titleLabel:"Sarlavha", newsConfig:"Sozlash", setInstruments:"Instrumentlar", instAdd:"Yangi qo'shish", instName:"Instrument nomi", instCategory:"Kategoriya", instSave:"Saqlash", instCancel:"Bekor qilish", instErrName:"Nom 3–12 ta harf yoki raqamdan iborat bo'lsin", instErrDup:"Bu instrument allaqachon mavjud", setNews:"Yangiliklar", newsFormAdd:"Yangi yangilik", newsFormEdit:"Nomlarni tahrirlash", newsNameErr:"Kamida bitta nom kiriting", instDelete:"O'chirish", alarmOpen:"Ochilish", alarmClose:"Yopilish", alarmOpened:"bozor ochildi", alarmClosed:"bozor yopildi", newsEmpty:"Yangiliklar qo'shilmagan. Uch nuqta → Sozlash orqali tanlang.", newsSelectAll:"Hammasini belgilash", newsClear:"Tozalash",
     },
     ru: {
       instrument:"Инструмент", groupForex:"Валютные пары", groupMetal:"Металлы",
@@ -1318,7 +1321,7 @@
       tickerOpensIn:"до открытия", tickerClosesIn:"до закрытия",
       hourAbbr:"ч", minuteAbbr:"м", dayAbbr:"д", tabTradeTimes:"Время торговли", ttTitle:"Лучшее время для торговли", themeLabel:"Тема", themeLight:"Светлая", themeDark:"Тёмная", themeSystem:"Системная", calcTitle:"Профит-калькулятор", fxTitle:"Время рынков", ttLiquidity:"Шкала ликвидности", ttEmptyFilter:"В фильтре ничего не выбрано", ttEmptyGroup:"В выбранной группе нет инструментов", ttAdd:"+ Добавить", ttConfirm:"Удалить?", ttTypeForex:"Forex", ttTypeMetal:"Металлы", ttTypeIndex:"Индексы", pointsUnit:"пункт", marketsSelectLabel:"Выбор рынков",
       tabNews:"Новостная инструкция", newsTitle:"Новостная инструкция", newsHead:"Новость",
-      newsSort:"Сортировка", newsSelect:"Выбор", newsConfig:"Настройка", setInstruments:"Инструменты", instAdd:"Добавить новый", instName:"Название инструмента", instCategory:"Категория", instSave:"Сохранить", instCancel:"Отмена", instErrName:"Название — от 3 до 12 букв или цифр", instErrDup:"Такой инструмент уже существует", setNews:"Новости", newsFormAdd:"Новая новость", newsFormEdit:"Редактирование названий", newsNameErr:"Введите хотя бы одно название", instDelete:"Удалить", alarmOpen:"Открытие", alarmClose:"Закрытие", alarmOpened:"рынок открылся", alarmClosed:"рынок закрылся", newsEmpty:"Новости не добавлены. Выберите через три точки → Настройка.", newsSelectAll:"Выбрать все", newsClear:"Очистить",
+      newsSort:"Сортировка", newsSelect:"Выбор", titleLabel:"Заголовок", newsConfig:"Настройка", setInstruments:"Инструменты", instAdd:"Добавить новый", instName:"Название инструмента", instCategory:"Категория", instSave:"Сохранить", instCancel:"Отмена", instErrName:"Название — от 3 до 12 букв или цифр", instErrDup:"Такой инструмент уже существует", setNews:"Новости", newsFormAdd:"Новая новость", newsFormEdit:"Редактирование названий", newsNameErr:"Введите хотя бы одно название", instDelete:"Удалить", alarmOpen:"Открытие", alarmClose:"Закрытие", alarmOpened:"рынок открылся", alarmClosed:"рынок закрылся", newsEmpty:"Новости не добавлены. Выберите через три точки → Настройка.", newsSelectAll:"Выбрать все", newsClear:"Очистить",
     },
     en: {
       instrument:"Instrument", groupForex:"Currency pairs", groupMetal:"Metals",
@@ -1331,7 +1334,7 @@
       tickerOpensIn:"until open", tickerClosesIn:"until close",
       hourAbbr:"h", minuteAbbr:"m", dayAbbr:"d", tabTradeTimes:"Trading time", ttTitle:"Best trading times", themeLabel:"Theme", themeLight:"Light", themeDark:"Dark", themeSystem:"System", calcTitle:"Profit Calculator", fxTitle:"Market times", ttLiquidity:"Liquidity scale", ttEmptyFilter:"Nothing selected in the filter", ttEmptyGroup:"No instruments in the selected group", ttAdd:"+ Add", ttConfirm:"Delete?", ttTypeForex:"Forex", ttTypeMetal:"Metals", ttTypeIndex:"Indices", pointsUnit:"point", marketsSelectLabel:"Select markets",
       tabNews:"News instruction", newsTitle:"News instruction", newsHead:"News",
-      newsSort:"Sort", newsSelect:"Select", newsConfig:"Configure", setInstruments:"Instruments", instAdd:"Add new", instName:"Instrument name", instCategory:"Category", instSave:"Save", instCancel:"Cancel", instErrName:"Name must be 3–12 letters or digits", instErrDup:"This instrument already exists", setNews:"News", newsFormAdd:"New news item", newsFormEdit:"Edit names", newsNameErr:"Enter at least one name", instDelete:"Delete", alarmOpen:"Open", alarmClose:"Close", alarmOpened:"market opened", alarmClosed:"market closed", newsEmpty:"No news added yet. Choose them via the three dots → Configure.", newsSelectAll:"Select all", newsClear:"Clear",
+      newsSort:"Sort", newsSelect:"Select", titleLabel:"Title", newsConfig:"Configure", setInstruments:"Instruments", instAdd:"Add new", instName:"Instrument name", instCategory:"Category", instSave:"Save", instCancel:"Cancel", instErrName:"Name must be 3–12 letters or digits", instErrDup:"This instrument already exists", setNews:"News", newsFormAdd:"New news item", newsFormEdit:"Edit names", newsNameErr:"Enter at least one name", instDelete:"Delete", alarmOpen:"Open", alarmClose:"Close", alarmOpened:"market opened", alarmClosed:"market closed", newsEmpty:"No news added yet. Choose them via the three dots → Configure.", newsSelectAll:"Select all", newsClear:"Clear",
     },
   };
 
@@ -1631,6 +1634,7 @@
     $('newsform-save').textContent = t.instSave;
     $('newsform-cancel').textContent = t.instCancel;
     $('newsform-delete').textContent = t.instDelete;
+    $('lbl-nf-title').textContent = t.titleLabel;
     if(!$('newsform').hidden) $('lbl-newsform-title').textContent = state.editingNewsKey ? t.newsFormEdit : t.newsFormAdd;
     renderNewsAdminList();
     renderNews();
@@ -2025,23 +2029,23 @@
 
   // effect on the selected instrument is configurable (state.newsCfg); default is always 'up'
   const NEWS_ITEMS = [
-    { k:'Fed Interest Rate Decision',     en:'Fed Interest Rate Decision',        uz:"Fed foiz stavkasi qarori",                 ru:"Решение ФРС по процентной ставке" },
-    { k:'CPI (YoY)',                      en:'CPI (YoY)',                         uz:"Iste'mol narxlari indeksi (yillik)",       ru:"ИПЦ (г/г)" },
-    { k:'Core CPI (MoM)',                 en:'Core CPI (MoM)',                    uz:"Asosiy iste'mol narxlari indeksi (oylik)", ru:"Базовый ИПЦ (м/м)" },
-    { k:'Core PCE Price Index (MoM)',     en:'Core PCE Price Index (MoM)',        uz:"Asosiy PCE narx indeksi (oylik)",          ru:"Базовый ценовой индекс PCE (м/м)" },
-    { k:'PPI (MoM)',                      en:'PPI (MoM)',                         uz:"Ishlab chiqaruvchi narxlari indeksi (oylik)", ru:"ИЦП (м/м)" },
-    { k:'Nonfarm Payrolls',               en:'Nonfarm Payrolls',                  uz:"Qishloq xo'jaligidan tashqari bandlik (NFP)", ru:"Занятость вне сельхозсектора (NFP)" },
-    { k:'ADP Nonfarm Employment Change',  en:'ADP Nonfarm Employment Change',     uz:"ADP bandlik o'zgarishi",                   ru:"Изменение занятости ADP" },
-    { k:'Unemployment Rate',              en:'Unemployment Rate',                 uz:"Ishsizlik darajasi",                       ru:"Уровень безработицы" },
-    { k:'Initial Jobless Claims',         en:'Initial Jobless Claims',            uz:"Ishsizlik bo'yicha dastlabki arizalar",    ru:"Первичные заявки на пособие по безработице" },
-    { k:'GDP (QoQ)',                      en:'GDP (QoQ)',                         uz:"YaIM (choraklik)",                         ru:"ВВП (кв/кв)" },
-    { k:'ISM Manufacturing PMI',          en:'ISM Manufacturing PMI',             uz:"ISM ishlab chiqarish PMI",                 ru:"ISM PMI в производстве" },
-    { k:'ISM Non-Manufacturing PMI',      en:'ISM Non-Manufacturing PMI',         uz:"ISM xizmatlar sohasi PMI",                 ru:"ISM PMI в сфере услуг" },
-    { k:'Retail Sales (MoM)',             en:'Retail Sales (MoM)',                uz:"Chakana savdo (oylik)",                    ru:"Розничные продажи (м/м)" },
-    { k:'Trade Balance',                  en:'Trade Balance',                     uz:"Savdo balansi",                            ru:"Торговый баланс" },
-    { k:'Crude Oil Inventories',          en:'Crude Oil Inventories',             uz:"Xom neft zaxiralari",                      ru:"Запасы сырой нефти" },
-    { k:'Michigan Consumer Sentiment',    en:'Michigan Consumer Sentiment',       uz:"Michigan iste'molchi kayfiyati",           ru:"Настроения потребителей Мичигана" },
-    { k:'CB Consumer Confidence',         en:'CB Consumer Confidence',            uz:"CB iste'molchi ishonchi",                  ru:"Доверие потребителей CB" },
+    { k:'Fed Interest Rate Decision', title:'Fed Interest Rate Decision',     en:'Fed Interest Rate Decision',        uz:"Fed foiz stavkasi qarori",                 ru:"Решение ФРС по процентной ставке" },
+    { k:'CPI (YoY)', title:'CPI (YoY)',                      en:'CPI (YoY)',                         uz:"Iste'mol narxlari indeksi (yillik)",       ru:"ИПЦ (г/г)" },
+    { k:'Core CPI (MoM)', title:'Core CPI (MoM)',                 en:'Core CPI (MoM)',                    uz:"Asosiy iste'mol narxlari indeksi (oylik)", ru:"Базовый ИПЦ (м/м)" },
+    { k:'Core PCE Price Index (MoM)', title:'Core PCE Price Index (MoM)',     en:'Core PCE Price Index (MoM)',        uz:"Asosiy PCE narx indeksi (oylik)",          ru:"Базовый ценовой индекс PCE (м/м)" },
+    { k:'PPI (MoM)', title:'PPI (MoM)',                      en:'PPI (MoM)',                         uz:"Ishlab chiqaruvchi narxlari indeksi (oylik)", ru:"ИЦП (м/м)" },
+    { k:'Nonfarm Payrolls', title:'Nonfarm Payrolls',               en:'Nonfarm Payrolls',                  uz:"Qishloq xo'jaligidan tashqari bandlik (NFP)", ru:"Занятость вне сельхозсектора (NFP)" },
+    { k:'ADP Nonfarm Employment Change', title:'ADP Nonfarm Employment Change',  en:'ADP Nonfarm Employment Change',     uz:"ADP bandlik o'zgarishi",                   ru:"Изменение занятости ADP" },
+    { k:'Unemployment Rate', title:'Unemployment Rate',              en:'Unemployment Rate',                 uz:"Ishsizlik darajasi",                       ru:"Уровень безработицы" },
+    { k:'Initial Jobless Claims', title:'Initial Jobless Claims',         en:'Initial Jobless Claims',            uz:"Ishsizlik bo'yicha dastlabki arizalar",    ru:"Первичные заявки на пособие по безработице" },
+    { k:'GDP (QoQ)', title:'GDP (QoQ)',                      en:'GDP (QoQ)',                         uz:"YaIM (choraklik)",                         ru:"ВВП (кв/кв)" },
+    { k:'ISM Manufacturing PMI', title:'ISM Manufacturing PMI',          en:'ISM Manufacturing PMI',             uz:"ISM ishlab chiqarish PMI",                 ru:"ISM PMI в производстве" },
+    { k:'ISM Non-Manufacturing PMI', title:'ISM Non-Manufacturing PMI',      en:'ISM Non-Manufacturing PMI',         uz:"ISM xizmatlar sohasi PMI",                 ru:"ISM PMI в сфере услуг" },
+    { k:'Retail Sales (MoM)', title:'Retail Sales (MoM)',             en:'Retail Sales (MoM)',                uz:"Chakana savdo (oylik)",                    ru:"Розничные продажи (м/м)" },
+    { k:'Trade Balance', title:'Trade Balance',                  en:'Trade Balance',                     uz:"Savdo balansi",                            ru:"Торговый баланс" },
+    { k:'Crude Oil Inventories', title:'Crude Oil Inventories',          en:'Crude Oil Inventories',             uz:"Xom neft zaxiralari",                      ru:"Запасы сырой нефти" },
+    { k:'Michigan Consumer Sentiment', title:'Michigan Consumer Sentiment',    en:'Michigan Consumer Sentiment',       uz:"Michigan iste'molchi kayfiyati",           ru:"Настроения потребителей Мичигана" },
+    { k:'CB Consumer Confidence', title:'CB Consumer Confidence',         en:'CB Consumer Confidence',            uz:"CB iste'molchi ishonchi",                  ru:"Доверие потребителей CB" },
   ];
   state.newsOrders = {}; // { INSTRUMENT: [newsKey, ...] } — order is kept per instrument
   state.newsOn = NEWS_ITEMS.map(i => i.k);
@@ -2499,13 +2503,13 @@
     try{
       const d = await store.getJSON(NEWS_CONTENT_KEY);
       if(d){
-        const ok = o => o && typeof o === 'object' && ['uz', 'ru', 'en'].every(l => typeof o[l] === 'string');
+        const ok = o => o && typeof o === 'object' && ['uz', 'ru', 'en'].every(l => typeof o[l] === 'string') && typeof o.title === 'string' && o.title;
         if(Array.isArray(d.custom)){
-          state.customNews = d.custom.filter(x => x && typeof x.k === 'string' && ok(x)).map(x => ({ k: x.k, uz: x.uz, ru: x.ru, en: x.en }));
+          state.customNews = d.custom.filter(x => x && typeof x.k === 'string' && ok(x)).map(x => ({ k: x.k, title: x.title, uz: x.uz, ru: x.ru, en: x.en }));
         }
         if(d.names && typeof d.names === 'object'){
           Object.keys(d.names).forEach(k => {
-            if(BASE_NEWS.some(b => b.k === k) && ok(d.names[k])) state.newsNames[k] = { uz: d.names[k].uz, ru: d.names[k].ru, en: d.names[k].en };
+            if(BASE_NEWS.some(b => b.k === k) && ok(d.names[k])) state.newsNames[k] = { title: d.names[k].title, uz: d.names[k].uz, ru: d.names[k].ru, en: d.names[k].en };
           });
         }
       }
@@ -2523,7 +2527,7 @@
       row.type = 'button';
       row.className = 'ios-row';
       row.innerHTML = '<span class="news-adm-name"></span>' + ICON_CHEV;
-      row.firstChild.textContent = item[state.lang];
+      row.firstChild.textContent = item.title;
       row.addEventListener('click', () => openNewsForm(item.k));
       group.appendChild(row);
     });
@@ -2534,6 +2538,7 @@
     const t = I18N[state.lang];
     const item = k ? NEWS_ITEMS.find(i => i.k === k) : null;
     state.editingNewsKey = item ? item.k : null;
+    $('nf-title').value = item ? item.title : '';
     $('nf-uz').value = item ? item.uz : '';
     $('nf-ru').value = item ? item.ru : '';
     $('nf-en').value = item ? item.en : '';
@@ -2570,10 +2575,10 @@
   $('newsadm-add-btn').addEventListener('click', () => openNewsForm(null));
   $('newsform-cancel').addEventListener('click', closeNewsForm);
   $('newsform-save').addEventListener('click', () => {
-    const vals = { uz: $('nf-uz').value.trim(), ru: $('nf-ru').value.trim(), en: $('nf-en').value.trim() };
-    const first = vals.uz || vals.ru || vals.en;
+    const vals = { title: $('nf-title').value.trim(), uz: $('nf-uz').value.trim(), ru: $('nf-ru').value.trim(), en: $('nf-en').value.trim() };
+    const first = vals.title || vals.en || vals.ru || vals.uz;
     if(!first){ $('newsform-error').textContent = I18N[state.lang].newsNameErr; return; }
-    ['uz', 'ru', 'en'].forEach(l => { if(!vals[l]) vals[l] = first; }); // blank languages fall back to the one you filled in
+    ['title', 'uz', 'ru', 'en'].forEach(l => { if(!vals[l]) vals[l] = first; }); // blank fields fall back to the one you filled in
     const k = state.editingNewsKey;
     if(k){
       const cn = state.customNews.find(x => x.k === k);
