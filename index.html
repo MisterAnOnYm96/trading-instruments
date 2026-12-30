@@ -366,9 +366,12 @@
   .news-head .l{ flex:1; padding-left:8px; }
   .news-head .r{ flex:none; width:48px; margin-right:4px; text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .news-box{
-    display:flex; align-items:center; gap:4px; padding:4px; background:var(--card);
+    display:flex; flex-direction:column; padding:4px; background:var(--card);
     border:1px solid var(--border); border-radius:16px; margin-bottom:8px;
   }
+  .news-row{ display:flex; align-items:center; gap:4px; }
+  .news-caption{ padding:8px 12px 4px; font-size:11.5px; line-height:1.4; color:var(--text-muted); }
+  .news-caption[hidden]{ display:none; }
   .news-box.drag{ border-color:var(--text-muted); box-shadow:0 6px 18px rgba(0,0,0,.35); }
   .news-box:not(.on){ display:none; }
   #screen-news.sel .news-box:not(.on){ display:flex; opacity:.45; }
@@ -2130,11 +2133,14 @@
       row.className = 'news-box' + (on ? ' on' : '');
       row.dataset.k = k;
       row.innerHTML =
-        '<div class="news-handle" aria-hidden="true">' + NEWS_GRIP + '</div>' +
-        '<button class="news-chk" type="button" aria-pressed="' + on + '"><i>' + NEWS_TICK + '</i></button>' +
-        '<button class="news-idx" type="button"><span class="news-nm">' + item[state.lang] + '</span></button>' +
-        '<div class="news-gold"></div>';
-      const idx = row.querySelector('.news-idx'), gold = row.querySelector('.news-gold'), chk = row.querySelector('.news-chk');
+        '<div class="news-row">' +
+          '<div class="news-handle" aria-hidden="true">' + NEWS_GRIP + '</div>' +
+          '<button class="news-chk" type="button" aria-pressed="' + on + '"><i>' + NEWS_TICK + '</i></button>' +
+          '<button class="news-idx" type="button"><span class="news-nm">' + item.title + '</span></button>' +
+          '<div class="news-gold"></div>' +
+        '</div>' +
+        '<div class="news-caption" hidden></div>';
+      const idx = row.querySelector('.news-idx'), gold = row.querySelector('.news-gold'), chk = row.querySelector('.news-chk'), caption = row.querySelector('.news-caption');
       function draw(){
         const eff = getNewsEff(k);
         if(cfgMode){
@@ -2150,7 +2156,12 @@
         gold.className = 'news-gold ' + gd;
         gold.innerHTML = gd === 'up' ? NEWS_UP : NEWS_DN;
       }
-      // the arrow box is the switch (green/up <-> red/down); the name does nothing, and Sort / Select modes disable it
+      idx.addEventListener('click', () => {
+        caption.hidden = !caption.hidden;
+        if(!caption.hidden) caption.textContent = item[state.lang];
+      });
+      // the title box shows/hides a caption with the current app language's name; the arrow box is the
+      // green/up <-> red/down switch, and Sort / Select modes disable it
       gold.addEventListener('click', () => {
         if(newsMode === 'cfg'){
           const cycle = ['up', 'down', 'none'];
